@@ -188,3 +188,56 @@ button{touch-action:manipulation}
   .home-page h1{font-size:clamp(42px,11.8vw,48px)}
   .count-grid strong{font-size:27px}
 }
+
+
+/* Open When and Christmas additions */
+.open-when-page{padding-bottom:70px}
+.open-when-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.open-when-card{position:relative;overflow:hidden;min-height:170px;padding:23px;border:1px solid rgba(232,160,179,.2);border-radius:16px;background:linear-gradient(145deg,#342535,#211b25);text-align:left;color:var(--ink);transition:transform .2s,border-color .2s,background .2s}
+.open-when-card:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #e8a0b318;border-radius:50%;right:-48px;top:-65px}
+.open-when-card:not(:disabled){cursor:pointer}
+.open-when-card:not(:disabled):hover{transform:translateY(-2px);border-color:#e8a0b36b}
+.open-when-card:disabled{opacity:.72;cursor:default}
+.open-when-envelope{display:grid;place-items:center;width:38px;height:38px;margin-bottom:20px;border:1px solid #e8a0b344;border-radius:12px;color:var(--rose);font:22px Georgia,serif;background:#e8a0b30b}
+.open-when-card h3{position:relative;font:23px Georgia,serif;margin:0 0 8px}
+.open-when-card p{position:relative;color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.open-when-card .open-when-action{display:block;margin-top:18px;color:var(--rose);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.open-when-reader{padding-top:24px}
+.christmas-page{text-align:center;position:relative;overflow:hidden}
+.christmas-sparkle{color:var(--rose);font:36px Georgia,serif;margin-bottom:17px;text-shadow:0 0 30px #e8a0b366}
+.christmas-page h1{font-size:clamp(48px,8vw,76px);margin:22px 0 16px}
+.christmas-page .intro{max-width:430px}
+.christmas-count-card{position:relative;overflow:hidden;max-width:690px;margin:42px auto 0;padding:34px clamp(16px,4vw,42px) 25px;border:1px solid #e8a0b344;border-radius:20px;background:linear-gradient(145deg,#49303e,#241d29);box-shadow:0 25px 75px #0004}
+.christmas-count-card:before,.christmas-count-card:after{content:"✧";position:absolute;color:#e8a0b322;font-size:80px;pointer-events:none}
+.christmas-count-card:before{top:-22px;left:18px}.christmas-count-card:after{right:20px;bottom:-40px}
+.christmas-label{position:relative;color:#d8b9c7;font-size:10px;letter-spacing:3px}
+.christmas-count-grid{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(7px,3vw,25px);margin:31px 0 27px}
+.christmas-count-grid div{display:flex;flex-direction:column;min-width:0}
+.christmas-count-grid strong{font:400 clamp(35px,7vw,62px)/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.christmas-count-grid span{margin-top:10px;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase}
+.christmas-count-grid i{margin-top:-17px;color:#bd8da3;font:26px Georgia,serif}
+.christmas-date{position:relative;border-top:1px solid var(--line);padding-top:19px;color:#d9b4c4;font-size:10px;letter-spacing:2px}
+.christmas-date span{margin-left:8px;color:var(--rose)}
+.christmas-note{max-width:470px;margin:53px auto 0}
+.christmas-note>span{color:var(--rose);font:52px Georgia,serif;line-height:.5}
+.christmas-note p{color:#e5d7de;font:italic 21px/1.6 Georgia,serif;margin:8px 0}
+.christmas-footer{margin-top:52px;color:#a18c98;font:italic 14px Georgia,serif}
+.christmas-footer span{color:var(--rose)}
+@media(max-width:700px){
+ .open-when-grid{grid-template-columns:1fr;gap:11px}
+ .open-when-card{min-height:145px;padding:20px}
+ .open-when-envelope{margin-bottom:14px}
+ .open-when-card h3{font-size:21px}
+ .christmas-page{padding-top:34px}
+ .christmas-page h1{font-size:clamp(45px,12vw,62px);margin:18px 0 13px}
+ .christmas-count-card{margin-top:30px;padding:25px 10px 20px;border-radius:16px}
+ .christmas-count-grid{gap:clamp(4px,1.8vw,10px);margin:25px 0 21px}
+ .christmas-count-grid strong{font-size:clamp(28px,8vw,42px);letter-spacing:-1px}
+ .christmas-count-grid span{font-size:8px;letter-spacing:.7px;margin-top:8px}
+ .christmas-count-grid i{font-size:16px}
+ .christmas-date{font-size:9px;letter-spacing:1.4px}
+ .christmas-note{margin-top:40px;padding:0 9px}
+ .christmas-note p{font-size:19px}
+ .christmas-footer{margin-top:40px}
+}
+@media(max-width:380px){.christmas-count-grid strong{font-size:26px}.christmas-count-grid{gap:3px}}
