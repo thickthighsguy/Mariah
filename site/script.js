@@ -1,5 +1,5 @@
 (()=>{
-const start=new Date('2026-07-29T04:03:00-05:00');
+const start=new Date('2026-07-29T04:03:00-04:00');
 const $=id=>document.getElementById(id);
 const store={books:'mariah_books_v1',letters:'mariah_letters_v1'};
 let mode='book';
