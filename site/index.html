@@ -1,93 +1,74 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17131b"><title>For Mariah ♡</title></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#263437"><title>For Mariah</title>
+</head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <button class="menu-button" id="menuButton" aria-label="Open pages" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="brand" href="#" data-page="home">for the two of us<span>♡</span></a><div class="top-mark">M + D</div>
-  </header>
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><span>MENU</span><button id="closeMenu" aria-label="Close menu">×</button></div>
-    <nav>
-      <button class="nav-link active" data-page="home"><span>⌂</span><span><b>Home</b></span></button>
-      <button class="nav-link" data-page="books"><span>▤</span><span><b>My Books</b></span></button>
-      <button class="nav-link" data-page="letters"><span>♡</span><span><b>Her Letters</b></span></button>
-      <button class="nav-link" data-page="open-when"><span>✉</span><span><b>Open When</b></span></button>
-      <button class="nav-link" data-page="christmas"><span>✧</span><span><b>Christmas</b></span></button>
-    </nav>
-  </aside><div class="scrim" id="scrim"></div>
-  <main id="app" class="page-shell">
-    <section class="page home-page" data-view="home">
-      <div class="eyebrow"><span class="tiny-heart">♡</span> THE BEGINNING OF US</div><h1>Some moments<br>stay <em>forever.</em></h1>
-      
-      <div class="countdown-card"><div class="card-top"><span>TIME SINCE YOU SAID IT BACK</span><span class="live-dot">● LIVE</span></div>
-        <div class="count-grid"><div><strong id="days">0</strong><span>days</span></div><i>:</i><div><strong id="hours">00</strong><span>hours</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutes</span></div><i>:</i><div><strong id="seconds">00</strong><span>seconds</span></div></div>
-        <div class="date-line"><span>JULY 29, 2026</span><span>4:03 AM</span></div>
-      </div>
-    </section>
-    <section class="page sub-page" data-view="books" hidden><div class="eyebrow">THE THINGS I'VE WRITTEN</div><h1>My <em>books.</em></h1>
-      
-      <div class="section-toolbar"><span id="bookCount">0 books</span></div><div class="item-grid" id="booksList"></div>
-      <div class="empty-state" id="booksEmpty"><div class="empty-icon">▤</div><h2>The shelf is waiting.</h2><p>Your books will live here.</p></div>
-    </section>
-    <section class="page sub-page" data-view="letters" hidden><div class="eyebrow">WORDS I WANT YOU TO KEEP</div><h1>For <em>you.</em></h1>
-      
-      <div class="section-toolbar"><span id="letterCount">0 letters</span></div><div class="letter-list" id="lettersList"></div>
-      <div class="empty-state" id="lettersEmpty"><div class="empty-icon">♡</div><h2>Nothing here just yet.</h2><p>The first letter can be waiting whenever you're ready.</p></div>
-    </section>
-    <section class="page sub-page open-when-page" data-view="open-when" hidden>
-      <div class="eyebrow">FOR EVERY KIND OF DAY</div><h1>Open <em>when...</em></h1>
-      <p class="intro">Little letters for the moments when you need just the right words.</p>
-      <div class="section-toolbar"><span id="openWhenCount">0 LETTERS</span></div>
-      <div class="open-when-grid" id="openWhenList"></div>
-      <div class="empty-state" id="openWhenEmpty"><div class="empty-icon">✉</div><h2>These letters are waiting.</h2><p>I'll add them here as they're written.</p></div>
-    </section>
-    <section class="page sub-page christmas-page" data-view="christmas" hidden>
-      <div class="christmas-sparkle">✧</div><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
-      <h1>Until <em>Christmas.</em></h1>
-      
-      <div class="christmas-count-card">
-        <div class="christmas-label">CHRISTMAS IS IN</div>
-        <div class="christmas-count-grid">
-          <div><strong id="christmasDays">00</strong><span>days</span></div><i>:</i>
-          <div><strong id="christmasHours">00</strong><span>hours</span></div><i>:</i>
-          <div><strong id="christmasMinutes">00</strong><span>minutes</span></div><i>:</i>
-          <div><strong id="christmasSeconds">00</strong><span>seconds</span></div>
-        </div>
-        <div class="christmas-date">DECEMBER 25, 2026 <span>♡</span></div>
-      </div>
-    </section>
-    <section class="page reader-page open-when-reader" data-view="open-when-reader" hidden>
-      <button class="back-link" id="backToOpenWhen">← Back to Open When</button>
-      <article class="letter-reader-sheet">
-        <div class="eyebrow">OPEN THIS WHEN YOU NEED IT</div>
-        <div class="letter-reader-date" id="openWhenReaderDate"></div>
-        <h1 id="openWhenReaderTitle"></h1>
-        <div class="letter-reader-body" id="openWhenReaderBody"></div>
-        <div class="letter-reader-signoff">♡</div>
-      </article>
-    </section>
-    <section class="page reader-page" data-view="lessons" hidden>
-      <button class="back-link" id="backToBooks">← Back to books</button>
-      <div class="reader-heading"><div class="eyebrow">A BOOK BY DIABLO</div><h1 id="lessonTitle">Lessons</h1><p id="lessonSubtitle" class="intro"></p></div>
-      <div class="part-switch" id="lessonParts" aria-label="Book parts"></div>
-      <div class="reader-layout"><aside class="chapter-panel"><div class="chapter-panel-label">IN THIS PART</div><div id="chapterList"></div></aside>
-        <article class="chapter-reading"><div class="chapter-kicker" id="chapterKicker"></div><h2 id="chapterTitle">Choose a chapter</h2><div class="chapter-body" id="chapterBody"></div>
-          <div class="chapter-nav"><button id="previousChapter" class="reader-nav">← Previous</button><span id="chapterPosition"></span><button id="nextChapter" class="reader-nav">Next →</button></div>
-        </article>
-      </div>
-    </section>
-    <section class="page reader-page letter-reader-page" data-view="letter-reader" hidden>
-      <button class="back-link" id="backToLetters">← Back to letters</button>
-      <article class="letter-reader-sheet">
-        <div class="eyebrow">A LETTER FOR MARIAH</div>
-        <div class="letter-reader-date" id="letterReaderDate"></div>
-        <h1 id="letterReaderTitle"></h1>
-        <div class="letter-reader-body" id="letterReaderBody"></div>
-        <div class="letter-reader-signoff">♡</div>
-      </article>
-    </section>
-  </main>
-  <div class="toast" id="toast" role="status"></div>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="notebook">
+<header class="topbar">
+  <button class="menu-button" id="menuButton" aria-label="Open notebook index" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="brand" href="#" data-page="home"><span class="brand-small">FIELD NOTES · PRIVATE</span><span class="brand-title">The two of us</span></a>
+  <div class="top-mark">M <span>+</span> D</div>
+</header>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><span>NOTEBOOK INDEX</span><button id="closeMenu" aria-label="Close index">×</button></div>
+  <div class="index-caption">CONTENTS · 2026</div>
+  <nav>
+    <button class="nav-link active" data-page="home"><span class="index-number">01</span><span><b>First page</b><small>Our beginning</small></span></button>
+    <button class="nav-link" data-page="books"><span class="index-number">02</span><span><b>Collected stories</b><small>My books</small></span></button>
+    <button class="nav-link" data-page="letters"><span class="index-number">03</span><span><b>Letters</b><small>Words for Mariah</small></span></button>
+    <button class="nav-link" data-page="open-when"><span class="index-number">04</span><span><b>For certain days</b><small>Open when...</small></span></button>
+    <button class="nav-link" data-page="christmas"><span class="index-number">05</span><span><b>December 25</b><small>Countdown</small></span></button>
+  </nav>
+  <div class="index-bottom"><span>PROPERTY OF</span><strong>M + D</strong></div>
+</aside><div class="scrim" id="scrim"></div>
+<main id="app" class="page-shell">
+<section class="page home-page" data-view="home">
+  <div class="page-stamp"><span>FIELD JOURNAL</span><b>NO. 01</b></div>
+  <div class="home-cover">
+    <div class="cover-sketch" aria-hidden="true"><svg viewBox="0 0 360 210" role="img"><path d="M35 155 Q75 95 115 130 Q145 75 180 112 Q220 38 255 105 Q300 75 326 132" fill="none" stroke="currentColor" stroke-width="2"/><path d="M100 132 Q105 82 145 72 Q132 104 154 116 M178 112 Q183 65 220 48 Q209 88 235 103 M254 106 Q281 81 305 91 Q290 112 318 130" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 164 Q170 150 332 165 M53 178 Q175 165 304 179" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/></svg><span>sketch no. 01</span></div>
+    <div class="eyebrow"><span class="tiny-heart">♡</span> THE BEGINNING OF US</div>
+    <h1>Some moments<br>stay <em>forever.</em></h1>
+    <div class="hand-note">July 29, 2026 · 4:03 in the morning</div>
+  </div>
+  <div class="countdown-card"><div class="card-top"><span>TIME SINCE YOU SAID IT BACK</span><span class="live-dot">● LIVE</span></div>
+    <div class="count-grid"><div><strong id="days">0</strong><span>days</span></div><i>:</i><div><strong id="hours">00</strong><span>hours</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutes</span></div><i>:</i><div><strong id="seconds">00</strong><span>seconds</span></div></div>
+    <div class="date-line"><span>JULY 29, 2026</span><span>4:03 AM</span></div>
+  </div>
+  <div class="page-foot"><span>01</span><span>THE TWO OF US</span><span>♡</span></div>
+</section>
+<section class="page sub-page" data-view="books" hidden>
+  <div class="page-stamp"><span>CONTENTS</span><b>02</b></div><div class="eyebrow">THE THINGS I'VE WRITTEN</div><h1>Collected <em>stories.</em></h1>
+  <div class="section-toolbar"><span id="bookCount">0 books</span><span>THE BOOKSHELF</span></div><div class="item-grid" id="booksList"></div>
+  <div class="empty-state" id="booksEmpty"><div class="empty-icon">▤</div><h2>The shelf is waiting.</h2><p>Your books will live here.</p></div><div class="page-foot"><span>02</span><span>COLLECTED STORIES</span><span>✎</span></div>
+</section>
+<section class="page sub-page" data-view="letters" hidden>
+  <div class="page-stamp"><span>PERSONAL CORRESPONDENCE</span><b>03</b></div><div class="eyebrow">WORDS I WANT YOU TO KEEP</div><h1>Letters to <em>you.</em></h1>
+  <div class="section-toolbar"><span id="letterCount">0 letters</span><span>IN CHRONOLOGICAL ORDER</span></div><div class="letter-list" id="lettersList"></div>
+  <div class="empty-state" id="lettersEmpty"><div class="empty-icon">♡</div><h2>Nothing here just yet.</h2><p>The first letter can be waiting whenever you're ready.</p></div><div class="page-foot"><span>03</span><span>LETTERS</span><span>♡</span></div>
+</section>
+<section class="page sub-page open-when-page" data-view="open-when" hidden>
+  <div class="page-stamp"><span>SEALED NOTES</span><b>04</b></div><div class="eyebrow">FOR EVERY KIND OF DAY</div><h1>Open <em>when...</em></h1>
+  <div class="section-toolbar"><span id="openWhenCount">0 LETTERS</span><span>READ WHEN IT'S TIME</span></div><div class="open-when-grid" id="openWhenList"></div>
+  <div class="empty-state" id="openWhenEmpty"><div class="empty-icon">✉</div><h2>These letters are waiting.</h2><p>I'll add them here as they're written.</p></div><div class="page-foot"><span>04</span><span>SEALED NOTES</span><span>✉</span></div>
+</section>
+<section class="page sub-page christmas-page" data-view="christmas" hidden>
+  <div class="page-stamp"><span>DECEMBER · SPECIAL ENTRY</span><b>05</b></div><div class="christmas-sparkle">✧</div><div class="eyebrow">A DATE MARKED ON THE CALENDAR</div><h1>Until <em>Christmas.</em></h1>
+  <div class="christmas-count-card"><div class="christmas-label">CHRISTMAS IS IN</div><div class="christmas-count-grid">
+    <div><strong id="christmasDays">00</strong><span>days</span></div><i>:</i><div><strong id="christmasHours">00</strong><span>hours</span></div><i>:</i><div><strong id="christmasMinutes">00</strong><span>minutes</span></div><i>:</i><div><strong id="christmasSeconds">00</strong><span>seconds</span></div>
+  </div><div class="christmas-date">DECEMBER 25, 2026 <span>♡</span></div></div><div class="page-foot"><span>05</span><span>DECEMBER 25</span><span>✧</span></div>
+</section>
+<section class="page reader-page open-when-reader" data-view="open-when-reader" hidden>
+  <button class="back-link" id="backToOpenWhen">← Notebook index</button><article class="letter-reader-sheet"><div class="eyebrow">OPEN THIS WHEN YOU NEED IT</div><div class="letter-reader-date" id="openWhenReaderDate"></div><h1 id="openWhenReaderTitle"></h1><div class="letter-reader-body" id="openWhenReaderBody"></div><div class="letter-reader-signoff">♡</div></article>
+</section>
+<section class="page reader-page" data-view="lessons" hidden>
+  <button class="back-link" id="backToBooks">← Collected stories</button><div class="reader-heading"><div class="eyebrow">A BOOK BY DIABLO</div><h1 id="lessonTitle">Lessons</h1><p id="lessonSubtitle" class="intro"></p></div>
+  <div class="part-switch" id="lessonParts" aria-label="Book parts"></div><div class="reader-layout"><aside class="chapter-panel"><div class="chapter-panel-label">IN THIS PART</div><div id="chapterList"></div></aside>
+  <article class="chapter-reading"><div class="chapter-kicker" id="chapterKicker"></div><h2 id="chapterTitle">Choose a chapter</h2><div class="chapter-body" id="chapterBody"></div><div class="chapter-nav"><button id="previousChapter" class="reader-nav">← Previous</button><span id="chapterPosition"></span><button id="nextChapter" class="reader-nav">Next →</button></div></article></div>
+</section>
+<section class="page reader-page letter-reader-page" data-view="letter-reader" hidden>
+  <button class="back-link" id="backToLetters">← Letters</button><article class="letter-reader-sheet"><div class="eyebrow">A LETTER FOR MARIAH</div><div class="letter-reader-date" id="letterReaderDate"></div><h1 id="letterReaderTitle"></h1><div class="letter-reader-body" id="letterReaderBody"></div><div class="letter-reader-signoff">♡</div></article>
+</section>
+</main></div><div class="toast" id="toast" role="status"></div>
 </body></html>
