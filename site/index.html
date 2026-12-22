@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Mariah revision 3 -->
+<!-- Mariah revision 4 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -44,15 +44,29 @@
         <a href="#open-when">Open when…</a>
         <a href="#christmas">Christmas</a>
       </nav>
-      <button id="sound" aria-label="Play music" aria-pressed="false">
-        <svg viewBox="0 0 55 50" class="pen" aria-hidden="true">
-          <path stroke-width="3" d="M18 34 L17 12 40 5 40 28 M18 15 L39 9 M17 17 L40 10"/>
-          <path fill="currentColor" d="M18 33 C18 26 1 34 5 40 Q8 45 17 39 Z M41 27 C39 20 23 27 28 34 Q32 38 41 32 Z"/>
-          <path class="playing" d="M45 14 Q52 19 47 27 M49 10 Q56 15 53 24" stroke-width="2"/>
-        </svg>
-      </button>
+      <div class="player" role="group" aria-label="Music">
+        <button id="sound" aria-label="Play music" aria-pressed="false">
+          <svg viewBox="0 0 55 50" class="pen" aria-hidden="true">
+            <path stroke-width="3" d="M18 34 L17 12 40 5 40 28 M18 15 L39 9 M17 17 L40 10"/>
+            <path fill="currentColor" d="M18 33 C18 26 1 34 5 40 Q8 45 17 39 Z M41 27 C39 20 23 27 28 34 Q32 38 41 32 Z"/>
+            <path class="playing" d="M45 14 Q52 19 47 27 M49 10 Q56 15 53 24" stroke-width="2"/>
+          </svg>
+        </button>
+        <span id="trackNumber" aria-live="polite" aria-atomic="true"></span>
+        <button id="nextTrack" aria-label="Next song" title="Next song">
+          <svg viewBox="0 0 44 32" class="pen" aria-hidden="true">
+            <path stroke-width="2.9" d="M4 17 Q21 14 38 16 M26 5 Q31 11 39 16 Q32 20 25 27"/>
+            <path stroke-width="1.2" d="M8 19 L35 15 M25 7 L37 16 27 23"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <audio id="music" loop preload="none" src="../ssstik.io_1797959738978.mp3"></audio>
+    <audio id="music" preload="none">
+      <source src="../ssstik.io_1797959738978.mp3" type="audio/mpeg">
+      <source src="music/02.mp3" type="audio/mpeg">
+      <source src="music/03.mp3" type="audio/mpeg">
+      <source src="music/04.mp3" type="audio/mpeg">
+    </audio>
     <p id="audioError" role="status" hidden>Music unavailable. Tap the note to retry.</p>
   </header>
   <main id="app" tabindex="-1">

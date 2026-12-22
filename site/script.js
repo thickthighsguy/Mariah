@@ -1,4 +1,4 @@
-// Mariah revision 3
+// Mariah revision 4
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
@@ -10,7 +10,9 @@
     const style = document.head.querySelector('style:last-of-type');
     if (style) style.textContent = style.textContent.replace(/url\('([^']+)'\)/g,
       (_, path) => "url('" + new URL(path, base).href + "')");
-    get('music').src = new URL(get('music').getAttribute('src'), base).href;
+    for (const source of get('music').querySelectorAll('source')) {
+      source.src = new URL(source.getAttribute('src'), base).href;
+    }
   }
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -173,6 +175,24 @@
 
   const audio = get('music');
   const sound = get('sound');
+  const nextTrack = get('nextTrack');
+  // Use one player across all pages so a single tap unlocks the entire playlist.
+  const tracks = [...audio.querySelectorAll('source')].map(source => source.getAttribute('src'));
+  audio.replaceChildren();
+  let currentTrack = 0;
+  let failures = 0;
+  function selectTrack(index) {
+    currentTrack = index % tracks.length;
+    const src = tracks[currentTrack];
+    // Older downloads stream newly added songs from GitHub.
+    if (/^https?:/i.test(src)) audio.crossOrigin = 'anonymous';
+    audio.src = src;
+    get('trackNumber').textContent = (currentTrack + 1) + '/' + tracks.length;
+  }
+  function advance(interactive) {
+    selectTrack(currentTrack + 1);
+    playMusic(interactive);
+  }
   const volume = 0.15;
   let mixer;
   // Set the level before the first play request, including on the offline copy.
@@ -190,7 +210,8 @@
     document.removeEventListener('keydown', firstInteraction);
   }
   function firstInteraction(event) {
-    if (sound.contains(event.target) || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (sound.contains(event.target) || nextTrack.contains(event.target) ||
+        event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.type === 'keydown' && ['Escape', 'Shift', 'CapsLock'].includes(event.key)) return;
     stopWaiting();
     if (audio.paused) playMusic(true);
@@ -218,21 +239,41 @@
     } catch (error) {
       if (!interactive && error.name === 'NotAllowedError') {
         waitForInteraction();
-      } else if (error.name !== 'AbortError') {
+      } else if (error.name !== 'AbortError' && error.name !== 'NotSupportedError') {
         get('audioError').hidden = false;
       }
     }
   }
   sound.addEventListener('click', () => {
     stopWaiting();
-    if (audio.paused) playMusic(true);
-    else audio.pause();
+    if (!audio.paused) return audio.pause();
+    if (audio.error) {
+      failures = 0;
+      selectTrack(currentTrack);
+    }
+    playMusic(true);
+  });
+  nextTrack.addEventListener('click', () => {
+    stopWaiting();
+    failures = 0;
+    advance(true);
+  });
+  audio.addEventListener('ended', () => advance(false));
+  audio.addEventListener('playing', () => { failures = 0; });
+  audio.addEventListener('error', () => {
+    // A failed play request can reject AND emit an error. Advance only here.
+    if (!audio.error) return;
+    if (++failures < tracks.length) return advance(false);
+    audio.pause();
+    musicState();
+    get('audioError').hidden = false;
   });
   audio.addEventListener('play', musicState);
   audio.addEventListener('pause', musicState);
   populate();
   tick();
   navigate();
+  selectTrack(0);
   playMusic(false);
   setInterval(tick, 1000);
   window.addEventListener('hashchange', navigate);

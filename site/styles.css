@@ -1,4 +1,4 @@
-/* Mariah revision 3 */
+/* Mariah revision 4 */
 @font-face{font-family:Ink;src:url('ink-400.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Ink;src:url('ink-700.woff') format('woff');font-weight:700;font-display:swap}
 :root {
@@ -49,9 +49,13 @@ header{padding:env(safe-area-inset-top) max(4vw,env(safe-area-inset-right)) 0 ma
   content:"";position:absolute;left:-3%;right:-4%;height:6px;bottom:.05em;background:currentColor;
   clip-path:polygon(0 80%,19% 30%,69% 0,91% 18%,100% 54%,53% 34%,21% 58%,62% 70%,28% 87%);
 }
-#sound{justify-self:end;display:flex;align-items:center;justify-content:center;gap:.22em;height:48px;min-width:48px;font-size:1.3rem;white-space:nowrap}
+.player{justify-self:end;display:flex;align-items:center;gap:.25rem}
+#sound{display:flex;align-items:center;justify-content:center;gap:.22em;height:48px;min-width:44px;font-size:1.3rem;white-space:nowrap}
 #sound svg{width:35px;transform:rotate(-6deg)}
-@media(max-width:720px),(min-width:960px){
+#trackNumber{color:var(--soft);font-size:1.22rem;min-width:1.5em;text-align:center;transform:rotate(-3deg)}
+#nextTrack{display:grid;place-items:center;width:44px;height:48px}
+#nextTrack svg{width:32px;transform:rotate(-4deg)}
+@media(max-width:720px),(min-width:1060px){
   #sound::before{content:attr(aria-label);transform:rotate(-3deg)}
 }
 #sound[aria-pressed="false"] .playing{display:none}
@@ -132,7 +136,7 @@ details[open] summary b::before{content:"−"}
   .bar nav{grid-column:1/-1;grid-row:2;gap:.25rem;flex-wrap:wrap;justify-content:space-between}
   .bar nav a{font-size:clamp(1rem,5vw,1.55rem);padding:.2em 0;min-height:46px}
   .bar nav a[aria-current]::after{bottom:.24em;height:4px}
-  #sound{grid-column:2;grid-row:1}
+  .player{grid-column:2;grid-row:1}
   #sound svg{width:30px}
   .home{
     width:min(94%,520px);min-height:calc(100svh - 94px - env(safe-area-inset-top));
