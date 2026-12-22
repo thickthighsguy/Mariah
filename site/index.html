@@ -5,8 +5,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <button class="menu-button" id="menuButton" aria-label="Open pages" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="brand" href="#" data-page="home">for the two of us<span>♡</span></a>
-    <div class="top-mark">M + D</div>
+    <a class="brand" href="#" data-page="home">for the two of us<span>♡</span></a><div class="top-mark">M + D</div>
   </header>
   <aside class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer-head"><span>OUR LITTLE WORLD</span><button id="closeMenu" aria-label="Close menu">×</button></div>
@@ -14,53 +13,41 @@
       <button class="nav-link active" data-page="home"><span>⌂</span><span><b>Home</b><small>Where our story lives</small></span></button>
       <button class="nav-link" data-page="books"><span>▤</span><span><b>My Books</b><small>Words and worlds I've made</small></span></button>
       <button class="nav-link" data-page="letters"><span>♡</span><span><b>Her Letters</b><small>Things I want you to read again</small></span></button>
-    </nav>
-    <div class="drawer-note">A place for the things<br>we never want to lose.</div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
+    </nav><div class="drawer-note">A place for the things<br>we never want to lose.</div>
+  </aside><div class="scrim" id="scrim"></div>
   <main id="app" class="page-shell">
     <section class="page home-page" data-view="home">
-      <div class="eyebrow"><span class="tiny-heart">♡</span> THE BEGINNING OF US</div>
-      <h1>Some moments<br>stay <em>forever.</em></h1>
+      <div class="eyebrow"><span class="tiny-heart">♡</span> THE BEGINNING OF US</div><h1>Some moments<br>stay <em>forever.</em></h1>
       <p class="intro">Ours started with a few words, in the quiet of the early morning.</p>
-      <div class="countdown-card">
-        <div class="card-top"><span>TIME SINCE YOU SAID IT BACK</span><span class="live-dot">● LIVE</span></div>
-        <div class="count-grid">
-          <div><strong id="days">0</strong><span>days</span></div>
-          <i>:</i><div><strong id="hours">00</strong><span>hours</span></div>
-          <i>:</i><div><strong id="minutes">00</strong><span>minutes</span></div>
-          <i>:</i><div><strong id="seconds">00</strong><span>seconds</span></div>
-        </div>
+      <div class="countdown-card"><div class="card-top"><span>TIME SINCE YOU SAID IT BACK</span><span class="live-dot">● LIVE</span></div>
+        <div class="count-grid"><div><strong id="days">0</strong><span>days</span></div><i>:</i><div><strong id="hours">00</strong><span>hours</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutes</span></div><i>:</i><div><strong id="seconds">00</strong><span>seconds</span></div></div>
         <div class="date-line"><span>JULY 29, 2026</span><span>4:03 AM</span></div>
-      </div>
-      <div class="home-quote"><span class="quote-mark">“</span><p>And just like that, the words I'd been waiting to hear became part of our story.</p><span class="quote-credit">A MOMENT THAT BECAME OURS</span></div>
+      </div><div class="home-quote"><span class="quote-mark">“</span><p>And just like that, the words I'd been waiting to hear became part of our story.</p><span class="quote-credit">A MOMENT THAT BECAME OURS</span></div>
       <div class="home-footer">made with love, for Mariah <span>♡</span></div>
     </section>
-    <section class="page sub-page" data-view="books" hidden>
-      <div class="eyebrow">THE THINGS I'VE WRITTEN</div><h1>My <em>books.</em></h1>
+    <section class="page sub-page" data-view="books" hidden><div class="eyebrow">THE THINGS I'VE WRITTEN</div><h1>My <em>books.</em></h1>
       <p class="intro">A little shelf for the stories, chapters, and worlds I've put into words.</p>
-      <div class="section-toolbar"><span id="bookCount">0 books</span></div>
-      <div class="item-grid" id="booksList"></div>
-      <div class="empty-state" id="booksEmpty"><div class="empty-icon">▤</div><h2>The shelf is waiting.</h2><p>Add your first book and it'll live here.</p></div>
+      <div class="section-toolbar"><span id="bookCount">0 books</span></div><div class="item-grid" id="booksList"></div>
+      <div class="empty-state" id="booksEmpty"><div class="empty-icon">▤</div><h2>The shelf is waiting.</h2><p>Your books will live here.</p></div>
     </section>
-    <section class="page sub-page" data-view="letters" hidden>
-      <div class="eyebrow">WORDS I WANT YOU TO KEEP</div><h1>For <em>you.</em></h1>
+    <section class="page sub-page" data-view="letters" hidden><div class="eyebrow">WORDS I WANT YOU TO KEEP</div><h1>For <em>you.</em></h1>
       <p class="intro">Letters for the days you need a reminder, the days you feel loved, and every day in between.</p>
-      <div class="section-toolbar"><span id="letterCount">0 letters</span></div>
-      <div class="letter-list" id="lettersList"></div>
+      <div class="section-toolbar"><span id="letterCount">0 letters</span></div><div class="letter-list" id="lettersList"></div>
       <div class="empty-state" id="lettersEmpty"><div class="empty-icon">♡</div><h2>Nothing here just yet.</h2><p>The first letter can be waiting whenever you're ready.</p></div>
     </section>
+    <section class="page reader-page" data-view="lessons" hidden>
+      <button class="back-link" id="backToBooks">← Back to books</button>
+      <div class="reader-heading"><div class="eyebrow">A BOOK BY DIABLO</div><h1 id="lessonTitle">Lessons</h1><p id="lessonSubtitle" class="intro"></p></div>
+      <div class="part-switch" id="lessonParts" aria-label="Book parts"></div>
+      <div class="reader-layout"><aside class="chapter-panel"><div class="chapter-panel-label">IN THIS PART</div><div id="chapterList"></div></aside>
+        <article class="chapter-reading"><div class="chapter-kicker" id="chapterKicker"></div><h2 id="chapterTitle">Choose a chapter</h2><div class="chapter-body" id="chapterBody"></div>
+          <div class="chapter-nav"><button id="previousChapter" class="reader-nav">← Previous</button><span id="chapterPosition"></span><button id="nextChapter" class="reader-nav">Next →</button></div>
+        </article>
+      </div>
+    </section>
   </main>
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <form class="editor-modal" id="editorForm">
-      <button type="button" class="modal-close" id="closeModal">×</button>
-      <div class="eyebrow" id="modalEyebrow">ADD TO YOUR SHELF</div><h2 id="modalTitle">A new book</h2>
-      <label for="entryTitle">Title</label><input id="entryTitle" maxlength="100" required placeholder="Give it a name…">
-      <label for="entryDescription" id="descriptionLabel">A little description</label><textarea id="entryDescription" rows="6" placeholder="Write something here…"></textarea>
-      <label for="entryDate" id="dateLabel">Date</label><input id="entryDate" type="date">
-      <button class="primary-button save-button" type="submit">Save</button>
-    </form>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-</body>
-</html>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><form class="editor-modal" id="editorForm"><button type="button" class="modal-close" id="closeModal">×</button>
+    <div class="eyebrow">A LETTER FOR MARIAH</div><h2 id="modalTitle">A letter for you</h2><label for="entryTitle">Title</label><input id="entryTitle" maxlength="100" required>
+    <label for="entryDescription">Your letter</label><textarea id="entryDescription" rows="8"></textarea><label for="entryDate">Date</label><input id="entryDate" type="date">
+    <button class="primary-button save-button" type="submit">Save</button></form></div><div class="toast" id="toast" role="status"></div>
+</body></html>
