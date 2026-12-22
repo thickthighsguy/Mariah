@@ -1,10 +1,13 @@
-// Run with "node build-loader.mjs" after editing site/ to refresh the offline copy.
+// Bump the matching revision headers in site/{index.html,styles.css,script.js}
+// together for each release. Run "node build-loader.mjs" to refresh the offline copy.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { extname } from 'node:path';
 
 const site = new URL('site/', import.meta.url);
 const read = path => readFileSync(new URL(path, site), 'utf8');
 const snapshot = [read('index.html'), read('styles.css'), read('script.js')];
+const revisions = snapshot.map(source => Number(source.slice(0, 96).match(/Mariah revision (\d+)/)?.[1]));
+if (!revisions[0] || !revisions.every(n => n === revisions[0])) throw Error('Mismatched site revisions');
 const mime = {
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
   '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml',
@@ -24,7 +27,7 @@ for (const path of new Set(paths)) {
 }
 
 // This function is copied verbatim into the downloadable HTML file.
-async function openGift(embedded, files) {
+async function openGift(embedded, files, includedRevision) {
   const root = 'https://raw.githubusercontent.com/thickthighsguy/Mariah/main/site/';
   const filesByURL = new Map(Object.entries(files).map(([name, uri]) => [new URL(name, root).href, uri]));
   const skin = document.querySelector('#skin');
@@ -38,13 +41,19 @@ async function openGift(embedded, files) {
     const timer = setTimeout(() => controller.abort(), 2200);
     const stamp = Date.now();
     try {
-      return await Promise.all(['index.html', 'styles.css', 'script.js'].map(async name => {
+      const sources = await Promise.all(['index.html', 'styles.css', 'script.js'].map(async name => {
         const response = await fetch(root + name + '?v=' + stamp, {
           signal: controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
         });
         if (!response.ok) throw Error('Unavailable ' + name);
         return response.text();
       }));
+      // Never replace a download with an older or partially cached release.
+      const versions = sources.map(source => Number(source.slice(0, 96).match(/Mariah revision (\d+)/)?.[1]));
+      if (!versions.every(n => n === versions[0] && n >= includedRevision)) {
+        throw Error('Outdated or inconsistent online copy');
+      }
+      return sources;
     } finally {
       clearTimeout(timer);
       controller.abort();
@@ -125,7 +134,7 @@ body { margin:0 }
 <svg viewBox="0 0 50 44" aria-hidden="true"><path d="M26 40Q-6 15 7 8 Q15 3 23 17 C38 -9 55 9 26 40 M24 39 Q48 14 40 7" stroke="#9c3722" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
 <noscript>Open this file in a browser with JavaScript enabled.</noscript></main>
 <script>
-(${openGift})(${json(snapshot)},${json(files)});
+(${openGift})(${json(snapshot)},${json(files)},${revisions[0]});
 </script>
 <!-- Caveat font licence
 ${read('OFL.txt')}
