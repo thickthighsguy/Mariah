@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ead0a2">
+  <title>For Mariah</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="motifs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="pencil">
+        <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <symbol viewBox="0 0 365 39" id="swash">
+        <path d="M7 27 Q155 2 351 15 Q204 9 41 26 M77 29 Q213 13 301 18 M104 30 L148 25 M345 14 l12 2" stroke-width="2.6"/>
+      </symbol>
+      <symbol id="envelope" viewBox="0 0 400 295">
+        <g stroke-width="2.7">
+          <path d="M36 60 Q128 55 356 60 L364 242 Q194 239 34 244 Z M34 61 L203 177 L356 60 M162 150 L34 244 M364 242 L245 145"/>
+          <path d="M38 65 L201 180 L349 67 M37 236 L155 151 M246 151 L355 238 M29 66 L31 221 M351 61 L359 236 M59 248 L309 244" stroke-width="1.25"/>
+          <path d="M74 244 L100 247 337 250 M116 254 L311 254 M33 88 L31 146 M54 58 L74 56 200 57 M311 56 L343 57"/>
+          <path d="M41 196 l9 -11 M41 203 l23 -28 M40 211 l11 -13 M41 218 l29 -34 M42 222 l13 -14 M354 202 l-18 21 M356 207 l-16 19 M357 215 l-11 12 M355 223 l-7 6 M138 142 l-22 26 M131 139 l-12 15 M128 137 l-29 34 M141 147 l-10 13 M268 130 l-14 16 M276 126 l-16 21 M282 123 l-16 19" stroke-width="1.25"/>
+          <path d="M173 171 Q167 152 182 146 Q196 129 211 140 Q235 139 238 161 Q245 177 232 187 Q222 206 206 201 Q181 208 176 188 Q165 181 173 171" fill="#9d3520" stroke="#6d2418"/>
+          <circle cx="205" cy="170" r="26" fill="#973320" stroke="#611c0c"/>
+          <path d="M205 184 C157 151 204 148 205 163 C217 139 237 158 205 184" stroke="#efb281" stroke-width="3.3"/>
+          <path d="M191 148 Q205 139 220 150 M183 181 L190 191" stroke="#d4794f"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <a href="#home" class="monogram" aria-label="For Mariah, home">M<span>+</span>D</a>
+      <nav aria-label="Main">
+        <a href="#home">Our story</a>
+        <a href="#books">Books</a>
+        <a href="#letters">Letters</a>
+        <a href="#open-when">Open when…</a>
+        <a href="#christmas">Christmas</a>
+      </nav>
+      <button id="sound" aria-label="Play music" aria-pressed="false">
+        <svg viewBox="0 0 55 50" class="pen" aria-hidden="true">
+          <path stroke-width="3" d="M18 34 L17 12 40 5 40 28 M18 15 L39 9 M17 17 L40 10"/>
+          <path fill="currentColor" d="M18 33 C18 26 1 34 5 40 Q8 45 17 39 Z M41 27 C39 20 23 27 28 34 Q32 38 41 32 Z"/>
+          <path class="playing" d="M45 14 Q52 19 47 27 M49 10 Q56 15 53 24" stroke-width="2"/>
+        </svg>
+      </button>
+    </div>
+    <audio id="music" loop preload="none" src="../ssstik.io_1797959738978.mp3"></audio>
+    <p id="audioError" role="status" hidden>Music unavailable. Tap the note to retry.</p>
+  </header>
+  <main id="app" tabindex="-1">
+    <section id="home" class="view home">
+      <div class="drawing" role="img" aria-label="Two dragons touch foreheads under a small red heart. Their tails curl together."></div>
+      <div class="dedication">
+        <h1>For Mariah<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
+        <p class="date">July 29, 2026 <span>·</span> 4:03 AM</p>
+      </div>
+      <div class="elapsed">
+        <h2>Since you said it back</h2>
+        <div class="counter" role="timer" aria-label="Time together" id="together"></div>
+      </div>
+      <div class="shore" aria-hidden="true"></div>
+    </section>
+    <section id="books" class="view collection" hidden>
+      <div class="intro">
+        <h1>Lessons<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
+        <p class="author">by Diablo</p>
+        <p id="subtitle"></p>
+        <a class="action" id="resume" href="#chapter/1">Begin reading</a>
+      </div>
+      <div id="parts"></div>
+    </section>
+    <section id="letters" class="view collection" hidden>
+      <div class="intro">
+        <h1>Letters<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
+        <svg class="pen envelope" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
+      </div>
+      <div class="list" id="letterList"></div>
+    </section>
+    <section id="open-when" class="view occasion" hidden>
+      <h1>Open when…</h1>
+      <svg class="pen envelope" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
+      <div class="list" id="whenList"></div>
+    </section>
+    <section id="christmas" class="view occasion" hidden>
+      <h1 id="holiday">Until Christmas</h1>
+      <div class="counter" id="remaining" role="timer" aria-label="Time until Christmas"></div>
+      <p class="date">December 25, 2026</p>
+      <div class="shore" aria-hidden="true"></div>
+    </section>
+    <article id="reading" class="view" hidden>
+      <a class="return" id="returnLink"></a>
+      <div class="byline" id="byline"></div>
+      <h1 id="readingTitle"></h1>
+      <div class="prose" id="prose"></div>
+      <div class="end" aria-hidden="true">♡</div>
+      <nav class="steps" aria-label="Reading navigation">
+        <a id="prev">Previous</a>
+        <a id="browse"></a>
+        <a id="next">Next</a>
+      </nav>
+    </article>
+  </main>
+  <script type="application/json" id="writings">
+{
+  "book": {
+    "title": "Lessons",
+    "subtitle": "A collection of the years of young, and the wisdom of old.",
+    "parts": [
+      {
+        "id": "love",
+        "title": "Lessons of love",
+        "range": "Chapters 1–16",
+        "chapters": [
+          {
+            "number": 1,
+            "title": "Love",
+            "text": "I have seen people love like a dog, with the passion and power of one. They show exhibitions of loyalty, devotion, and fear. The fear of being left, of being alone. Because love should instill the most devouring form of fear, if you are comfortable in your love, then you are not in love. This is love. I have seen people love, like they were a Aurelian. Treating love, as if it were a gentle and beautiful butterfly. I have seen them hold it so gently, caring after it and its humble fragility. Because love is fragile, it is beautiful, and should come and land on you with its elegance with time not force. Like a butterfly it will land for a time, and then leave. You can watch it fly away in its magnificence, yet if you reach out to grab it, it will tear and fall. This is love. People, are scared of change, they feel empty, or alone when something doesn’t align in the same way it used too. Love, is change, and change can be painful, but so is love. And if you truly love someone then, well you will go through so much pain to be with them. And that pain is okay, because it means your doing something right, not in the since that the pain is good, but the idea that it happened in the first place is the beauty of it. Do not be scared to love, love is a beautiful thing, and it will always be a important thing in ones life. This is love."
+          },
+          {
+            "number": 2,
+            "title": "Pain",
+            "text": "Pain, it is a unique thing. A feeling, a noun, a metaphor, a simple word at times. Pain can speak louder then any other word in a book. Love can be seen, happiness can be felt. But pain… pain instills a different kind of feeling. Pain can be in all sorts of forms, physically, emotionally and many more. It can be the feeling when you stub your toe in the door, or it can be the feeling, when someone you love, walks away. Pain itself is not a good thing, it never has been and never will be. Even those who say it is, are wrong. Pain is beautiful, pain is kind, pain is mercy. Because it means your alive, pain means you can heal. I know men, who will seek pain, to feel a little more, or a little less. They seek, feeling, and they are not wrong to seek the strongest of them all. Pain, can heal you, or it can hurt you. Those who do not know how to heal, simply distract themselves with a new, more loud pain. And I cannot judge my brothers for doing this, as it is natural that one wants to feel better, to feel safe. But over the years, I have learned that pain is beautiful, but it is not good. Pain, needs healing, and what comes after is good. This, is love."
+          },
+          {
+            "number": 3,
+            "title": "Goodnight",
+            "text": "Goodnight, a simple word, but behind it carries more. A good- night, is a greeting in advance, it is a promise of a hello, after this goodbye. wrather it be your partner sending you a goodnight text, or your parents kissing you on the forehead before bed as a child. Its a whole sentence in itself, a metaphor of sorts if you wish. A happy ending, with the cliff hanger being the goodmorning that comes after. I dont truly understand, how that word works, nor shall I understand how others think of it. But what I understand is how it makes people feel. I have seen people use this word, in the most comforting, and the most hateful of forms. I have seen a man tell his woman he loves her, that she should sleep well and have a goodnight. And I have seen these same women and men, tell each other goodnight with the most angry and resentful of tones. The meaning of the word shall never change to itself, but that word can mean a infinite amount of emotions at any given time. A goodnight, is a I love you, and no matter what feelings are behind it, even hate is not the opposite of love. This is love."
+          },
+          {
+            "number": 4,
+            "title": "Write",
+            "text": "She told me that I do not listen, that I am hurting her, I told her I am going to be better, and yet all I can do is write. So what am I to do, if a woman I love, tells me that me myself am the thing that is making her life harder. A question I asked, ‘do you still love me’. And that question was answered with a yes, but what followed it was pain. What am I to do, when the woman I love is in pain, and if I were to help, it would result in more. I am not to comfort, I am not to plead, I am not to apologize. I am meant to let go, I am meant to let go of my nature of love, I am to let go of the pain, and to let go of her. To let go, is not to say goodbye, it is not to say im sorry. It is to say goodnight, to a butterfly going home after resting for a time. It is to say goodnight to the girl you love so much, that the only option you have left is to say, goodnight. I will never hate her for her choice, but I will forever hate the world, for making her choose in the first place. And I will hate myself, for not being the man that she needed, at that time. But, that is not what I meant to do, I am meant to be happy for her, as I will. I will watch her be happy, with ought the burden that is myself. And I will heal, and so will she, and one day, and that butterfly might land between us again. This, is truly love."
+          },
+          {
+            "number": 5,
+            "title": "Open Doors",
+            "text": "A door, no matter what form it is in, a door is a way to enter or leave. A door can be the grand entrance to a cathedral, with crosses and candles adorning the halls. Great hymes playing through your ears from the other side. A door can also be a wall. A door is the thing that keeps people out, or lets people in. And many times in your life, you have closed and opened doors for people who may or may not have deserved it. One day, someone opens a door for you. At the time you didnt relay feel interested in walking into a new room. You were content in the feeling of being alone, but you saw something in that room. There was the invention of someone alone, someone who didnt know how to be alone, and that was in pain. You step into the room, and you offer that person your hand. It starts off as guidance, and it turns into love. Because you loved the version of them, that was broken, and had nothing. You loved the version of them, that was behind all those walls. But one day, you find their walls have closed again. And not on the world, but have closed on you. The most confusing of the whole ordeal, is the fact that the door is still open. But they wont let you in that room. You are forced to sit and watch as they drift in the room, you will eventually have to watch as someone else is let into that room. And suddenly you wish, that she had closed the door like the one before. Because you cannot bear to look away, from the person you once called home. But you will never work up the courage, to close the door yourself. Because you made a promise, that you will now keep to yourself. That you will always love, and never hurt on purpose, and that you will never leave. But those promises arent made to the person anymore. Nor would they care if you kept them, but a promise is a promise, and love, is the strongest one of them all. The open door, will always hurt more then a closed one. Because you get to watch as those promises begin to mean nothing."
+          },
+          {
+            "number": 6,
+            "title": "A broken pen",
+            "text": "I used to say I loved to write, I enjoyed every word typed on my screen, or every line that I stained into the paper with my pen. Writing is one of the most beautiful thing a person can do for another, for you can place a word on a page, and attach any meaning or feeling to it. Writing is the most wonderful thing to me, it gives me the ability to express my emotions in ways I cant with my tongue. But something i realized, is for every word I write, is 100 words, that she would not hear. And that broke me, it tore my tongue and hands apart and made me wish I could rip these pages apart and break the pen I used to write them. And thats because, no matter what I do, I will never escape the the shackles that are my mind and body. A mind that will feed me so much emotion, and so much feeling. But a body that will refuse to show or express any of them. It is not fair, not fair to me not fair to her. Its not fair that I will never be able to tell her the way I feel, and its not fair that she will never be able to understand me the way I want her too. A voice, that loves to sing, but is out of tune. A mind that loves to think, but cannot comprehend. A hand that loves to write, but fails to hold the true meaning of the mans words. I am sorry, my dear, for even these poems may never reach your eyes. So for what i would give, to stare into them, once more."
+          },
+          {
+            "number": 7,
+            "title": "Feeling",
+            "text": "Feeling, our brain telling us how to act and respond to things around us due to events in the past or present. Feeling can be anything, from the hand of the woman you love on your cheek, or the calmness that comes across you after. Feelings, good and bad, are some of the most complex and simple things in the world. They tend to, mix things up. One moment you can be perfectly fine, living your life in the regular. Then that smell floats up your nose, and suddenly. Her hand is back in your hair, your face resting on her chest, your mind still, and quite. That’s the beauty of feelings, the way they bring back things we miss, or desire. Feelings are never truly bad, even sadness and pain are proof in the fact that you can feel. The only truly miserable person is a being that cannot feel, and therefore is incapable of feeling love. They are capable of being in love, and loving another person. But they are too dulled in their own mind to feel or express it. These people tend to end up alone, not because they cannot love, but because they will never be able to show they can. It will be one day that they mess up, and even though they wake up every morning and choose their person again and again. They will wake one morning, and realize that the promise of goodnight, was broken. They will sit in their bed, starring at the screen, questioning how a piece of metal that was so warm could become so cold to the touch over night. Wondering how, the glow of that screen could darken, when it nearly blinded them when it turned on. They will remember, every little thing. From the way they put there hair up, to the specific things they said. Because truly, he will never forget, not the conversations in the car. Or the feeling of her lips against his. It was never about the actions to him, never about the feelings you both shared. It was about what she was to him. He will never have the ability to express it, and that is his own sin. But it is both painful to watch, and to remember. How easily it seemed that she believed, that he dint listen, and dint care."
+          },
+          {
+            "number": 8,
+            "title": "Music",
+            "text": "A tune, a song, a melody, a rhythm. A piece of music is more then just a simple sound playing through ones ears. Music, is beauty, it can be the birds chirping in the trees, or that lullaby that you remember being sung to you all those years ago. Music, its different then other sounds, it resonates in us, follows us and molds us. Music is a way to express another kind of feeling, and sometimes feelings that we cant comprehend ourselves. Many people listen to music, and they listen to the rhythm, the heartbeat of emotion that replaces there own. They get lost, in the sounds, the feelings, the dopamine that floods their ears. I prefer, a more pure form of song, I prefer sitting down, and listening to music, not the sounds that are being played or the drums that threaten to rupture my ears. I sit, we sit, and we sing. We sing every word, digesting it for what it is, the lyrics of a song are the most powerful piece, it is the very soul of a song. It holds so much emotion, so much story, and so much more. There was a song, that forever stuck with me. It is the song, that I think of her. The light at the end of my tunnel. I would swim and sail, across savage seas. With ne’er a fear of drowning. And I would sing my poetry to her till my throat grow weary. If only you promised me your heart, to love me till eternity. A love song that anyone can sing, but only some will truly listen too. Love is slow, love is steady, love stays strong even when you waver on rough seas. Love is a song, just like any other. And you can only truly appreciate it when you take the time to listed to the words. You will miss their voice, the way it soothed that pain that split your mind in two. But just like a song, there is always a final cord. A final part, a final note. But love, is the feeling when you let that song echo through your mind, no matter how long ago you last heared them sing it. This is love."
+          },
+          {
+            "number": 9,
+            "title": "Rattling words",
+            "text": "And as the thaughts rattle through my mind, to think i was so blind. The whispers that claw at my ears, the words I dont want to hear. The feeling of holding that phone, recognizing the tone. The feeling of being alone, and not at home. I dont know why, but that day changed something in me. I used to love withought a thaught, not a worry in my mind, and not a story to untie. But the day I read that phone, saw that message, knew that tone. Something in me gave up right there, told me not to care. I couldnt help but stare, hoping I would vanish in thin air. Was not the only day, that my mind was darkened Grey. Many times i did find myself staring, finding a spot on the wall, pretending I wasnt there. The same tone, the same care, the same story, i told myself I didnt care. Sometimes I wonder how it happened, how I let myself fall so ill. Going through that phone, like it was hiding something i didnt want to hear. It didnt help that it always did, no matter how long I fought, how long I waited, the story always repeated. And when that story finally ended. My mind never did stop retelling it, every conversation we had, every bad fight, or when I got sad. Back again I went, to tbw couch thst started it all, the feeling, of not mastering at all."
+          },
+          {
+            "number": 10,
+            "title": "Goodbye",
+            "text": "Love, is both precious and innocent, takes time and cannot be forced. Like a butterfly it will land, and fly away, and if you reach out and grab it, its wings will break and fall. A goodnight, is a promise to say goodmorning the next day. A promise that you will be there when they wake. This is sacred and a promise for those loved most. Pain, is a good thing, not in itself, but the fact you can feel pain at all proves it matters enough to care. Nomatter what happened, pain is just as beautiful as happiness, as they are both part of love. A writer, is the most powerful but must restricted form of lover. For sadly a man is restricted to the words in a book to express feelings even one cannot express face to face. A door, is never truly closed until it is locked in your face, love will either force it closed or make it so that lock will never latch again. My door with you will always be open, and that is the most painful thing, because I do not know if I will step foot through it again. I am sorry, for the fact that you fell inlove with someone who could not express his love in a way you could understand. And express my feelings in the same way you express yours. The butterfly has left, but its memory and presence stains my skin. The songs we shared, the music that fills my ears with your face, will forever be in my heart. And I will always love you. I have came to the conclusion that this is a goodbye, a word that I have hated for so long. Because a goodnight is a promise of a goodmorning the next day. But a goodbye is a promise of a hello, but it does not specify when. I am truly uncomfortable in situations I do not know the outcome. And this goodbye will resonate with me longer then any other. I love you and I am finally okay with the promise of goodbye, even if that means the next hello will be long after your beautiful eyes have went dark, and my head laid against the ground for the final time. I nolonger get to say goodnight, I nolonger get to say I love you. So I will give you this, goodbye, goodbye my love. Let this be my final promise."
+          },
+          {
+            "number": 11,
+            "title": "Hello",
+            "text": "A hello, is what is promised, after the goodbye. And for a long time I wished that I would never have to say goodbye to someone. But I understand now, that a goodbye is simply just moving forward, I have loved and have been loved. But that love had came and went. I still feel pain at the sound of her name, or the smells that burn my nose. But its, not as bad anymore. The butterfly has landed, but this time it landed on a mountain, with trees and fields and large bricks that line these walls. I believed that a goodbye, promised a hello from the same person. It was a promise from them.. but I realize now that a goodbye is a promise that you will be given another hello. I do not believe I am ready for a new hello. Nor do I truly believe i ever will be. Because forever in my heart, there will be a part of me waiting to greet that same person. I do not blame her, for saying goodbye, but however i blame her if she never gives me another hello. Although, I still hope she is given her hello. As it is only of my own love for her, that I recognize that a hello from me may not bring health, in her mind nor body. So I say this once again, and it will never be the final time, be my hello again.."
+          },
+          {
+            "number": 12,
+            "title": "Age",
+            "text": "In my life I have lived very few years, at the age of 14 I expe- rienced love for the first time. At the year of 15 I experienced the first feelings of betrayal from love. And at the age of 16 I experienced my first goodbye from the butterfly that I so passionately enjoy watch fly. Love does not care if you are old and wise, or young and stupid. Love enjoys all things equaly, and love enjoys all thing thoroughly. Love enjoys the innocent looks from across the room, the sparkles in the eyes of two who love each other so deeply. Love enjoys the peace, and comfort that comes with love from another, but love also enjoys the hardships, the pain and the sorrow of losing one who you love. Love does not wait for you to be ready, in many cases, it waits until you are done with it. Someone who longs to be loved does not deserve nor is ready for love at all. Love is only deserved from those, who are safe and content in their own mind. And I believe love dies when it is longed for, rather then cherished. In my years, as now I am on the year of 17, I beg the question of what love truly was, and I ask myself this every day. For I believe that when you truly figure out what love is, that is when it is over. I would argue that love is not happiness, and I would also not come to the conclusion that love ever was or ever will be happiness. I stand firm in the belief that love is not feelings, it is the birth place of them. I conclude in my writings of the lessons of love, that love is not, and love is. And that is truly love."
+          },
+          {
+            "number": 13,
+            "title": "Change",
+            "text": "I see now, that love was never about loving the same person. Because truly, no person is the same the next day. And sometimes thats hard, you will wake up, and realize that it wasn’t that they fell out of love with you, and you didn’t fall out of love with them. But the butterfly kept moving with them, and you didn’t keep walking. You will look back on those days, and see that it was never about you or them. It was always about each other, and living, and changing together. You cant have a partnership with ought change, and you cant have change with ought love. Its important, to fall in love each day, because if you wake up, and the person you wake up with has changed, you need to change with them. Love differently, love equal, and love with change."
+          },
+          {
+            "number": 14,
+            "title": "Eyes",
+            "text": "Every boy, and every girl, is born with love in there hearts. and sadly one way or another, it is lost. love, is never about how the person treated you, or how they act. those are actions. I judge the people I love, by them, there past, and their present. I look at the pain that is behind cold eyes. the quiver in the lips that stay in a locked frown. the gentle looks they give, when they do actual care. A person’s eyes are truly the most beautiful and evil thing of all. Because you can look into someones eyes, and see strait through them. It is both a blessing and a curse, to have eyes that mirror your deepest emotions. I myself have the most blue of eyes, yet its a pale blue. Eyes show the soul, and those eyes of hers did tell the greatest of tales. A girl had those eyes, a darkened brown with a hint of gold. It was almost like a bowl, but pouring the gold across the rim. Or a sunset casting its shadow on the large dark oak of the tallest of trees. EYES Oh those eyes were like the sun and the stars, or the bottom of that deep dark ocean, with the coins of its sailors floating through the muddy muck. Or maybe her eyes were the eclipse, that settled in my blue sky. Those eyes I will never forget, I will not learn to forget eyes that could see me, even if I could not see out. I think its beautiful, how eyes mirror their owner. Showing the care, compassion, and love in one’s heart. But I am weary, for when I watched that gold drip away, and that brown darken like tar. It pained me to watch, eyes grow cold. For I had not the tongue once more to speak it, nor the hand to write it. But I felt more then I showed that day, and im sorry that my eyes dint tell you that story."
+          },
+          {
+            "number": 15,
+            "title": "Curse",
+            "text": "I will never, love a woman the way I have loved you. It was almost a joke those words, I spoke them, with sincerity. yet somehow I myself was preparing for the fact I knew I would have to say goodbye. I have spoken the same words in my mind over and over again, nothing ever lasts, even pain. But in some twisted and beautiful turn of events, ive been proven false in my narrative. For yet still, weeks later, years later. I still feel empty when a name hits my ears. And god help me when a smile crosses my memory. Or I find that video I keep, for a reason that slips my tongue. The voice, a voice that belongs to love. I grasp at the idea of love with such passion, with such furious vigor. Yet what is love? Is it I love you? Or is it I love, you? I am finaly happy, or I at least should be, because God CURSE answered my prayers, I will find someone to love forever. I just never knew, that he meant alone. Curse my tongue for the words i did not say, curse my thumbs for the words i did not type. But truly curse me, for wishing on a star, when I wouldn’t put up a fight."
+          },
+          {
+            "number": 16,
+            "title": "Moving on",
+            "text": "How does one move on? Well I guess what does it mean to move on. Because we like to say moving on is to find someone new, to push forward through the pain. But is that right? No matter what has happened, or even how it ended. Is it right, to treat love, as though it was only a placeholder? I find it hard to move on, for when I love someone, I give that simple fact, more then anything else. I give my life to love, every day. I love and loved three. I do not ever deny, that I loved them, as it would be wrong to do so. I do not regret these past loves. But in a way, I dont miss the love between us. For those two had there issues, and so did I. Many I still carry, and that is for this love to try. However I do still mourn, every day and every night. Love is not rare in the slightest, especially for me. MOVING ON I fall in love with people every day, and this is not romantic, but I admire humanity in every way. I love to study, the faces, the fears, the wants, and the thoughts of the people around me. And I have come to know, that is what love is. It is the want, to learn of the other person, to obsess yourself over every detail, and give yourself more questions, to answer about the person in front of you. I doubt I will ever move on in the since that others believe moving on is forgetting, to stop loving. I will never stop loving a person, that is not my nature. However I will never again call that name home, nor will I ever give them the name love. I will forever acknowledge, that the person they were, and the person they are, made a home in my heart, and I will never be able to reclaim all of its space. And I believe the simple fact, that I believe in love, is the reason I can let go. And the reason it still hurts, but not the way it used to."
+          }
+        ]
+      },
+      {
+        "id": "life",
+        "title": "Lessons of life",
+        "range": "Chapters 17–28",
+        "chapters": [
+          {
+            "number": 17,
+            "title": "Life",
+            "text": "Life? I struggled with that question alot. However the majority of my poems and writings focused around love. I believe the most important question is why we were given love, and where it comes from. And that is where we find the meaning to life. Life is, and life was. Life is the good, and life was the bad. Life is the bad, and life was the good. Never in your life will you be truly happy, not will you be truly sad. Its about the journey and the path you take in that life that relay matters. You will have bad days, and good days, but the only important thing is that you had days. Someone once told me, that they thaught life was about getting the most good memories as possible, to look back on. And at the time, I thaught it was a good way to look at things. But in time I realised, that why is the good times good and the bad times bad? Its not realy about right or wrong, or good or bad. Its about how it makes you feel, and how difficult it is to get through. Very few people enjoy pain. But pain is part of life, part of change, and part of love. And life, is and was."
+          },
+          {
+            "number": 18,
+            "title": "Tree of Wonder.",
+            "text": "A book can tell a great story, but even the greatest of books, mean nothing to blind eyes. A beautiful song, is one of the most delicate, and entrancing things you might hear. But means nothing to the deaf. A tasty treat, is bland to a man with no tongue. And with that even the most vagrant of perfume is odorless to a person who cannot smell. Life becomes meaningless when you take away the people who give it meaning. But meaning is relative, each person cares a little more or a little less. Never in your life, will you find a person who loves and looks out upon the world as you do. You will find someone worse, and you will find someone better. In their own ways, and In their own times. Never once will I find someone, who reads my book, and knows what I was thinking. Nor will I know them. Life gave us all the most beautifully painful of gifts. Individual personalities, no one person grows up the same, learns the same, nor will they ever become the same. No matter how long a husband and wife are together, they will truly not ever understand that person fully, because they are written in a dialect you cannot completely read. People are complicated. And they get more complicated as they grow. She is like a tree, gowing towards the sky, adding more wrings, more knots, and more scars to her bark as she grows to the heavens. Her branches tangling with themselves in the sky. Why on earth, would anyone be fine, with just seeing them as a flower."
+          },
+          {
+            "number": 19,
+            "title": "A loaded gun",
+            "text": "What is the diference from a pen to a writer then it is a gun to a sharp shooter. The casing is our barrel, the click is our hammer, the very tip is the bullet that stains the paper with its black blood. What is the difference between a killer and a writer, for a writer kills his own emotions and pours its blood across a sheet like its the paint on a canvas. For others to see the torment of his past and his present. And the hope for a future with even more of a gruesome ending so he then too can put it on a sheet so another may read the story hes telling. What is the difference between a writer and a captain, the writer steering the ship, leaving the reader his first mate to tell the story again, even in his own mind. What is the difference from a story and a real life. For is it not the same in the end when the characters fade into memory, just like the ones reading their story. A pen is a loaded gun, and all our lives, are just the pages in a story."
+          },
+          {
+            "number": 20,
+            "title": "Endings",
+            "text": "I have spoken before, about how everything has an end, even things that are good, and bad. Sometimes I wonder what a ending really is, is it the feeling that you will never see them again. Or is it the feeling, when you can nolonger hear their voice? I have struggled in the past, and I must admit, I keep some recordings, because i cannot let myself accept that my life ended with them. I believe that and ending, is when you let go of a memory, not when you forget, but when you let go. When you stop getting those feelings when you hear their name, or you stop worrying about where they are and what they are doing. And ending can come from alot of things, but nothing is truly over, until you let go of the things that made it alive in the first place. I am slowly letting go, and letting my life with her end, and I take this as a lesson of life, memories are more then just, a memory. ENDINGS How can I forget someone, who was just as much of me as I was to myself. How can I forget her smile. Or the way she laughed, the way she spoke. The way she snorted when she was tickled, the way she looked at me when she saw me. They way she said those words that rattle in my head. How dare I attempt to forget something, but how dare I refuse to let something end… The truth stays the same.. everything ends at some point, good and bad. Even the most important, and the most beutiful of things."
+          },
+          {
+            "number": 21,
+            "title": "Strength",
+            "text": "What is strength? Either physical or mental, what is truly strength. I believe many would argue that strength is resistance, the ability to withstand and endure great pain or struggle. Some would argue that strength is the virtue of power, a man is strong because of the variables he can control. But the argument should not be his ability to effect variables, but his ability to create variables himself. Any man, can change the situation he is in. But very few can create the situation themselves, crafting it through choices planned out long before they were needed. A man should be able to speak, and know the effect it will have. A man should be able to write, and know the way it will be read."
+          },
+          {
+            "number": 22,
+            "title": "Lies",
+            "text": "A filthy lie, her tongue did spill. Thoughts that she swallowed like a pill. Why did she say shes fine, when her mind was ill. When did the rain begin too pour, and why did she not say anymore. That filthy lie from her mouth. The word echoes like the call of a crow, surely shes okay, how would we know. I cant stop but think, deep down inside, that hollow feeling of dread. When I lay my head on my bed, and feel the pain that echoes through her mind. I call to her, and she answers. With a lie that says she doesn’t remember. I wish to her that her tongue, would let her speak, and let her humn. But never the less, my own tongue does quiver. At telling another, for i dont want to be a hinder."
+          },
+          {
+            "number": 23,
+            "title": "Rejection",
+            "text": "What does it mean, to be rejected? I find this to be a heavy concept because being rejected can mean so many different things. Someone people can feel rejected, when they ask a girl out. Or when a group of friends dont invite you out anymore. Ive found that, rejection is most of the time an absolute. If you feel rejected, that is because the person rejecting you, did so. If they didnt mean to reject you, then i dont believe they would have. I find it extremely hard to find a situation where you dont consciously reject that person. Even if its accidental, or not mean in any way. A woman telling her man not tonight, for she is tired. Or a man, telling the woman that he simply cannot comfort her right now. Rejection is a choice, because there is not a single person on this planet, that subconsciously does not want love. But what about when you simply are too tired? REJECTION What if you simply cannot handle that right now. If you truly didnt want to reject them, but it just wasnt the right time. That is easy to argue, from the writers point of view. But the reader doesnt understand, why there was a pause between those lines. Or why that text was left on opened. Rejection is only experienced by the person affected, and the reasons for rejection are only experienced by the person giving it. And I find that, to be a bitter sweet irony. That the act of rejection, is both the communication and lack there of, a person’s feelings towards the other. How it symbolizes absence, and how it literally gives it. When she leaves that message opened, you will not know why. But you will feel as though you did something wrong, and you will feel rejected."
+          },
+          {
+            "number": 24,
+            "title": "Colors",
+            "text": "Maybe the sun did stop shining so much color, and maybe the rainbow stopped being so bright. I hear people say all the time. That the world used to have more color. And maybe it did, because i remember when the water used to look like crystals. And I remember, when the sky was just a little bit more blue. And maybe the reason the autumn leaves dont look as beutiful through that car window. Is because the head that laid on your shoulder hasn’t spoken your name in so long. Maybe the reason the wind, doesnt whistle a tune as it goes by, is because the voice it used to listen to stopped singing. Maybe infact, the world did get a little duller that day. And maybe the colors in her eyes, just made the world that much darker, when she looked away from yours. Maybe the world didnt get darker, your eyes just stopped seeing its colors."
+          },
+          {
+            "number": 25,
+            "title": "home",
+            "text": "What is it to be home? In reality, what is home. Is home the place we lay out heads at night, or Is it the feeling itself when you are there. I doubt that many understand that home itself is not physical, it is a concept, much like many other words. I have met many people who fail to follow concepts, and confuse them for ideas. But home itself, is one of the most confusing of them. Many say that home is where the heart is, but is my heart not there when I am there? Maybe they do not mean it literally, and in fact it is where your emotions lay, and in that case they could not be further from the truth in my opinion. Home can be many things, but I would like to ask the question one more time, what is home? I doubt that anyone can answer that question, because deep down I do not believe anyone truly feels at home anywhere. Every person, has the longing to go elsewhere. Maybe home, is not a place, not a thing, not a concept, it is a process. Maybe home itself, is the chase after a home. For example for hundreds of thousands of years, man has been traveling the earth, exploring and adventuring. And have these men, not have homes? Why on earth, would anyone who had a home, that they felt at home in, would travel? So maybe home itself, is and is not?"
+          },
+          {
+            "number": 26,
+            "title": "Creation",
+            "text": "Artists, poets, authors, engineers, inventors. They all thrive and devote their lives, to creation. And what i find interesting is the different styles in winch people choose to create. An artist, will choose to pain a great mural, he devotes his creation to and idea, or an object. Making it look both beautiful and inspiring. A poet will write a delicate poem about the butterfly. Allowing his reader to imagine the meaning behind it. A writer will create a great story, with a certain meaning behind it that he wants to get across to the reader as best he can. An engineer will build a great machine that will service others for years and years. Carrying his devotion to his own people for as long as the gears turn. An inventor, will take the creation of old, and make it anew, make something beautiful from something that is not, or not as beautiful as what comes after. Some creators wish for there work to be admired and studied, while others like to have there creation simply understood, wrather then defined. And I find it interesting that not only does the universes creator not explain his creation, but he expects praise for it. What is a creators purpose, but to wish to be understood by others. Or in contrast, in order for himself to understand others. But that is not the only purpose, nor is it the only motive. So how are we to love a work of art if we cannot understand it by looking at it? What is admiration, if we have only the result of a person, but not the person themselves? One cannot love, admire, or appreciate a work of art, if they cannot understand why, how, and most importantly by whom it was created."
+          },
+          {
+            "number": 27,
+            "title": "Lessons",
+            "text": "And one day, we will wake up. We will be in a place, far different from here. You will stand, next to all of us. And you will know all that is around you, and we will all know you. And maybe that realy does put a perspective on life. Because time and time again I hear people say that life is the journey. But what truly is that journey? its the questions you ask, and the answers that give you more. Its the growth that you get, from learning and following your path. Many people are scared of an end, and while I am not scared of it, I dread it all the same. I truly believe that life is a journey, so in turn I find no value in a place at the end. I have began to imagine, what a it looks like there, and while it is magnificent. All colors dull, when color is all to look at. I believe I dread the end, not because its the end, but because it isnt. I have become comfortable with endings, and I find those are much less painful then a new beginning. But I sit here and ask myself as I write these words, what does his end, truly offer me if it offers me everything. What good do answers do, when I no longer have questions. What does great feasts, give me if I have no hunger. What to games, and parties, and laughter and family. Give me, if I am not bored, not alone, not sad, and not solitary. I will be void of all pain, all suffering and all injuries. But isnt that itself taking away my ability to heal and grow? I dont enjoy being given answers, I enjoy learning. I reject when my parents tell me no, not because its a no, but because I want to understand the reasons behind the no. What value does knowledge give, if you didnt learn it and was simply given it. Maybe the end wont be so bad, but maybe it will. I dread both an end, and a start. And I wish there was neither. If anything, I wish to die, the way I lived, not be born again I way I did not."
+          },
+          {
+            "number": 28,
+            "title": "Curse",
+            "text": "I have came to the conclusion that man is cursed. Cursed with several items of discomfort. No man, shall ever feel he is at home, for every man will still look to the stars in wonder, and dream of somewhere else. No man, shall ever find himself, truly enough. For every man will chase perfection and never find it. And one final curse, man shall never be honest. For whether it be love, or shame. Not a single man will ever be able to go his life, let alone one day, without lying to himself or others. Much like this I find that we pretend we dont chase perfection. We lie to ourselves, when we create gods that are perfect, yet we scrutinize them because they still resemble humanity. We chase romance, and lie to ourselves that the feelings will last forever. And for those lucky few, who find love that does not need feelings. Then well they lie too, because they will believe that they will last forever. Once again, everything comes to an end. Nothing lasts forever, good and bad. Yet man will forever chase protection, will always lie, and no man will ever find home in a world he does not belong."
+          }
+        ]
+      },
+      {
+        "id": "stories",
+        "title": "Stories",
+        "range": "Chapters 29–32",
+        "chapters": [
+          {
+            "number": 29,
+            "title": "Pretty Bird",
+            "text": "A beautiful crow, perched on the wire. A charming man on the ladder. A life did end on that day. Many say that on that day the man did trip. Or maybe that bird, had that a great fall. Neither at all. The man worked, all day and all night. He put on a smile, and carried the weight of all of those who were in his presence. He was a tall and sturdy man, with a power in his voice. But none in comparison to his heart. Day by day, he gave away his happiness to others, and in return was given his failures. So he stood and he climbed, high up in that ladder, the rope in his hand, wrapping tighter. The crow did sing, all alone on that wire. For every bird that flew, did admire. But in his heart, he knew, he just knew. That his voice was horse, and with ought desire. So he flew, and perched. And gave a sad song. And his grip did loosen. The man and the crow, did sing a song, as they fell to the ground. The man casting a shadow, over the pile of feathers that covered the ground."
+          },
+          {
+            "number": 30,
+            "title": "Books",
+            "text": "A writer is writing his book, and page by page he writes the story of his character. This writer is creating a story, in his own time, and with his own choices. A humble bystander, is watching this man write on the pages, and he decides to give a suggestion. “Perhaps the boy should not go home with that woman” The man stops and thinks for a while, and decides that yes, that wouldn’t end well, and instead decides a different path for his character. The man continues to write, and time and time again the bystander gives suggestions, and finaly the man has had enough. “Be gone, you serve me no use spouting suggestions at me.” The bystander stands, and walks away. The man continues to write the story, and in a difficult time in the story, he looks behind him to ask a question, but the bystander is gone. He calls out his name, and there the bystander is, not a few feet away. The bystander begins to answer the question before the man can even speak it. And after some time, the man and the bystander sit and the man continues to write. And the story begins to come to an end, the boy at the beginning had grown old, and the story was over. The bystander lifted his pen, and signed the end of the book, and set it on his shelf. The bystander looked at the man, and told him. “I know you, and I love you” And the man looked into the bystanders eyes and understood what he meant by those words. The story was over."
+          },
+          {
+            "number": 31,
+            "title": "Rose",
+            "text": "A wilted rose, hanging over the ground. The birds around her, not making a sound. Except that buzzard in the sky, spewing its filthy lies. That nasty bird does fly high and wide, its odor gliding across the sky. And down below it casts its shadow, upon the wilted rose. A beutiful rose, stands proud in the light. The birds do sing their songs and tunes. And bring up the spirits and strengthen the stem of that little rose. How could it be, that such a beutiful thing, could wilt so easily. For when the buzzard spews its lies, the hope in the flower truly dies. The thorns do dig deep into that stem, leaving cuts around the bend. And let it be known that the rose did shown, the brightest of colors to be known. But couldnt stand up when it came, to the buzzard hideous shadow, that blocked out the sun. And made that rose melow. She swayed and sorrowed, that poor rose did turn yellow. The wilted rose would not live to see, the true beauty of thee, and that is what is sad to see. That the flower never became a tree."
+          },
+          {
+            "number": 32,
+            "title": "Walk",
+            "text": "A man is walking down the street, when a crow on a wire calls out to him. “Why is it, that you walk like that.” The man stops and thinks, for he had been walking with good posture, and with light feet. “Why what do you mean bird? Have I not been walking properly?” The bird stared back at him, blindly. “You walk, as though you do not know where you are going.” And maybe that is the truth in it all."
+          }
+        ]
+      }
+    ]
+  },
+  "letters": [
+    {
+      "id": "september-25",
+      "title": "Sweetheart",
+      "date": "September 25",
+      "description": "Sweetheart, Im not going to sit here and lecture you about suicide, or freak out like a parent would. I am upset about it, but not because im mad, im geneuely sad that I cant be there for you. I know that the world feels heavy, and I know its felt like that for a very long time, but I know that your a very strong girl, and your realy smart. I think ive talked about this before, and at this point It probably sound old. But not a single thing in this world lasts forever. And that goes for good and bad things. Times change, pain changes, happiness changes. And eventually, so will this situation. I know its realy hard right now, and I dont think you understand how badly I wish i could hold you and just let you cry. Suicide, its a hard thing to talk about. I understand it fully. And I understand that it doesnt realy go away, even when your happy. I just want you to know, that I want you here, and I want to be able to hold my beutiful girlfriend one day, and grow old with that gorgeous woman. I will always be here for you, and I love you, just please dont take yourself away from me when its not your time yet."
+    },
+    {
+      "id": "october-27",
+      "title": "I love you",
+      "date": "October 27",
+      "description": "I love you, and that means I love who you were before, who you are now, and who you will be. Every time I say I love you, it is a promise to just that. To stand by you and be with you, through everything that comes our way. I love you, with all my heart, and I love every part of you. I love your smile, and all the pain you hide behind it. I love your eyes, and all the thaughts that creep through your mind. I love your soul, and all the things it has went through, you are my angel, and I love every part that makes you, even the parts that you would see as imperfections"
+    },
+    {
+      "id": "november-30",
+      "title": "My dear Mariah",
+      "date": "November 30",
+      "description": "My dear Mariah,\nFrom the time, when we first spoke, i asked you question, questions that I tried to understand how you loved, and how you worked.\nFor weeks, my writings, we’re centered around questions, of what love is, and what love could be.\nSomething, that attracted me too you, was the simple fact, that you listened, and you never pretended to understand something you didnt, you gave an explanation to me, but you always achnoledged that it may not be what I meant.\nI admired your mind, the way you walked yourself through things, and I enjoyed seeing how you loved my writings.\nAnd day by day, I found myself writing more and more, you encouraged my exploration of love, pain, and my own traumas.\nYou have said before, that you wish you could talk to me, and help me.\nAnd in complete honesty, you simply enjoying, attempting to understand, and care about my writings, showed the deepest love I have ever felt.\nI think you saw that too, for you ask time and time again to read more of my work, and I am saddened to say that I do not write like I used to.\nMy books were about finding love, the meaning of it, the reasons for it, and all of the rest of the questions love comes and asks of you.\nAnd I found, that every answer I got, was you.\nI fell in love with you, because you were understanding, you were compassionate, but most importantly you were you.\nYou never pretended, you were always simply you.\nI grew to understand you, and that made my love for you grow even more, the calming tone of your voice, knowing the pain behind it.\nLooking into your beutiful eyes, and knowing the things you hide behind them.\nYou are my love, and I love every part of you, and ive said this before, but there isnt a single part of you I dont love.\nRecently, youve been having issues with yourself, saying you dont understand how I can love you, or how I can find you beutiful.\nI think the simplest answer is the wrong answer, I could tell you, that I simply love you, and that you are my perfect person.\nBut you arent perfect, and the right answer isnt simple.\nI love you, because for weeks and weeks, I spoke to you as a friend, and showed you compassion.\nYou returned the same, and I invested myself into my writing, and I saw how you reacted to my writing, reacted to me.\nAnd I saw something in you that I have never seen in anyone ever before.\nI saw you, every part of you, and i saw someone, who was in so much pain, but still showed so much care.\nYou loved my writings, and I loved writing them for you.\nAnd I think somewhere along the way, my writings turned into me, saying that I loved you.\nAnd I think that’s the best answer to why I love you, because I found a girl, who completes me, and loves me for me.\nAnd I love you, for you."
+    },
+    {
+      "id": "december-21",
+      "title": "Opening up",
+      "date": "December 21",
+      "description": "Id like to tell you something, I dont know how to put it into words, so im going to do what I do best, and well write you something. Now I believe you probably think I sit here and think about every word i write, and that i go back, and change things to make them sound better. And well I dont, I think we both know that I dont like change, not in the slightest. And when I write, I keep the same mindset I do always, I just go for it. It works a good bit of the time, although just like in life I have a few chapters that havent turned out so well. And a few people ive hurt. Im not good with words, this especially is going to sound wierd when you read it, and I think thats okay, because I know you will still listen, and honestly thats what ive always wanted, and now that I have you, I dont let you listen, as much as you want too. Ive sent you my poems, but sadly as ive wrote before, with every word I write, is 100 you will not hear. I feel terrible about how I act around you sometimes. You try so hard to help me, and I just lock up, and thats not fair to you when I make you open up to me so often. Im your partner, and your my partner, and I should allow you to help me, the same way I help you. So let’s get started, last night you asked me to tell you one thing that kept going on my mind, and well its hard to talk about it, so ima just try to say it bluntly. I cant stop the feeling as though your going to give up on me, because of all the problems, and your going to leave me. And I cant get the words out of my head. “Can you just stop”, that was the response I got for every time I got insecure, every time I got scared, every time I got upset. I was told to just stop it. Then when I started dating Carla she promised me she wouldnt be like that, and then she would let it slip, either in arguments or just randomly, and it hurt so bad. Every time I hear just stop, I just lock down, and you havent caused that at all, but when im starting to exspress my feelings, or when I feel upset I just hear that echo all over again through my mind. Every time I start talking about my feelings im just sitting there waiting for those words to tell me to be silent again. And its so scary, because I trusted them with my feelings and when they got too deep they just gave up on me, told me I was too insecure, too needy, controlling, annoying. And to worried all the time, they kept saying I didnt trust them. And to be honest I didnt trust them, they gave me no reason to trust either of them. And my brain started setting up alot of walls, every time i opened up and was told im being too much, or every time what i said made things worse. I just have a hard time speaking anymore because I feel like im not supposed to, I trust you, and I love you. And I try to trust you with those parts of me and its just realy hard to say the words that I want too. And I feel like an asshole for it, and im sorry. You are an amazing girlfriend, we both have our issues, and atleast you talk about yours, I can barely get them out. But anyways im not looking for pitty or anything like that, I just wanted to apologize, and try to open up a little more too you, and i promise il try to open up more often hopefully in less long messages"
+    }
+  ],
+  "openWhen": []
+}
+  </script>
+</body>
+</html>

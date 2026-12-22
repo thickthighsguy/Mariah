@@ -1,0 +1,193 @@
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const {book, letters, openWhen = []} = JSON.parse(get('writings').textContent);
+
+  // The original loader injected bare CSS and body markup into a file: document.
+  if (window.MARIAH_LESSONS) {
+    const base = 'https://raw.githubusercontent.com/thickthighsguy/Mariah/main/site/';
+    const style = document.head.querySelector('style:last-of-type');
+    if (style) style.textContent = style.textContent.replace(/url\('([^']+)'\)/g,
+      (_, path) => "url('" + new URL(path, base).href + "')");
+    get('music').src = new URL(get('music').getAttribute('src'), base).href;
+  }
+  function read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+    catch { return fallback; }
+  }
+  function oldList(key) {
+    const saved = read(key, []);
+    return Array.isArray(saved) ? saved.filter(item => item && item.title) : [];
+  }
+  const extras = oldList('mariah_books_v1');
+  const existing = new Set(letters.map(letter => letter.id));
+  for (const item of oldList('mariah_letters_v1')) {
+    if (!existing.has(item.id) && !letters.some(letter => letter.description === item.description)) {
+      letters.push(item);
+    }
+  }
+  const chapters = book.parts.flatMap(part => part.chapters.map(chapter => ({
+    ...chapter, part: part.title
+  })));
+  const storageKey = 'mariah_lessons_bookmark';
+  let bookmark = read(storageKey, 0);
+  const element = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const pad = value => String(value).padStart(2, '0');
+
+  function clock(id) {
+    const slots = ['days', 'hours', 'minutes', 'seconds'].map(name => {
+      const unit = element('div');
+      unit.className = 'unit';
+      const digit = element('b');
+      unit.append(digit, element('span', name));
+      get(id).append(unit);
+      return digit;
+    });
+    return ms => {
+      const time = Math.max(0, Math.floor(ms / 1000));
+      const values = [Math.floor(time / 86400), Math.floor(time / 3600) % 24, Math.floor(time / 60) % 60, time % 60];
+      slots.forEach((node, i) => {
+        const value = i === 0 ? String(values[i]) : pad(values[i]);
+        if (node.textContent !== value) node.textContent = value;
+      });
+    };
+  }
+  const together = clock('together');
+  const remaining = clock('remaining');
+  const start = Date.parse('2026-07-29T04:03:00-04:00');
+  const christmas = Date.parse('2026-12-25T00:00:00-06:00');
+  function tick() {
+    const now = Date.now();
+    together(now - start);
+    if (now < christmas) remaining(christmas - now);
+    else {
+      get('remaining').hidden = true;
+      get('holiday').textContent = 'Merry Christmas, Mariah!';
+    }
+  }
+
+  function addEntry(parent, route, title, date) {
+    const link = element('a');
+    link.href = '#' + route;
+    link.append(element('b', title), element('small', date));
+    parent.append(link);
+  }
+  function populate() {
+    get('subtitle').textContent = book.subtitle;
+    for (const part of book.parts) {
+      const details = element('details');
+      const heading = element('summary');
+      heading.append(element('b', part.title), element('small', part.range));
+      const list = element('div');
+      list.className = 'chapters';
+      for (const chapter of part.chapters) {
+        const link = element('a');
+        link.href = '#chapter/' + chapter.number;
+        link.append(element('span', pad(chapter.number)), chapter.title);
+        list.append(link);
+      }
+      details.append(heading, list);
+      get('parts').append(details);
+    }
+    if (extras.length) {
+      const extraList = element('div');
+      extraList.className = 'list';
+      extras.forEach((item, i) => addEntry(extraList, 'book/' + (i + 1), item.title, item.date));
+      get('parts').append(extraList);
+    }
+    letters.forEach((item, i) => addEntry(get('letterList'), 'letter/' + (i + 1), item.title, item.date));
+    openWhen.forEach((item, i) => addEntry(get('whenList'), 'when/' + (i + 1), item.title, item.teaser));
+    if (!openWhen.length) get('whenList').textContent = 'No letters yet.';
+  }
+
+  function showBookmark() {
+    const active = chapters.find(c => c.number === bookmark);
+    if (!active) return;
+    get('resume').href = '#chapter/' + active.number;
+    get('resume').textContent = 'Continue · ' + active.title;
+    document.querySelectorAll('.chapters a').forEach(link => {
+      const chosen = link.hash === get('resume').hash;
+      link.classList.toggle('bookmark', chosen);
+      if (chosen) link.closest('details').open = true;
+    });
+  }
+
+  const collections = {
+    chapter: {items:chapters, parent:'books', label:'Chapters'},
+    letter: {items:letters, parent:'letters', label:'Letters'},
+    when: {items:openWhen, parent:'open-when', label:'Open when…'},
+    book: {items:extras, parent:'books', label:'Books'}
+  };
+  function openText(type, number, collection) {
+    const {items, label, parent} = collection;
+    const item = items[number - 1];
+    get('readingTitle').textContent = item.title;
+    get('byline').textContent = type === 'chapter'
+      ? item.part + ' · Chapter ' + item.number : (item.date || label);
+    get('prose').textContent = item.text ?? item.body ?? item.description ?? '';
+    for (const id of ['returnLink', 'browse']) {
+      get(id).href = '#' + parent;
+      get(id).textContent = label;
+    }
+    get('prev').hidden = number === 1;
+    get('prev').href = '#' + type + '/' + (number - 1);
+    get('next').hidden = number === items.length;
+    get('next').href = '#' + type + '/' + (number + 1);
+    if (type === 'chapter') {
+      bookmark = item.number;
+      try { localStorage.setItem(storageKey, JSON.stringify(bookmark)); }
+      catch { /* The in-memory bookmark still works in a restricted file viewer. */ }
+    }
+    document.title = item.title + ' · For Mariah';
+  }
+
+  const tabs = [...document.querySelectorAll('.bar nav a')];
+  function navigate() {
+    const [page, argument] = location.hash.slice(1).split('/');
+    const number = Number(argument);
+    const collection = Object.hasOwn(collections, page) ? collections[page] : null;
+    let current = tabs.some(a => a.hash === '#' + page) ? page : 'home';
+    let view = current;
+    if (collection && Number.isInteger(number) && collection.items[number - 1]) {
+      view = 'reading';
+      current = collection.parent;
+      openText(page, number, collection);
+    } else {
+      if (view === 'books') showBookmark();
+      const label = tabs.find(a => a.hash === '#' + current).textContent;
+      document.title = current === 'home' ? 'For Mariah' : label + ' · For Mariah';
+    }
+    for (const section of document.querySelectorAll('.view')) section.hidden = section.id !== view;
+    for (const link of tabs) {
+      if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    window.scrollTo(0, 0);
+    get('app').focus({preventScroll:true});
+  }
+
+  const audio = get('music');
+  const sound = get('sound');
+  function musicState() {
+    sound.setAttribute('aria-label', audio.paused ? 'Play music' : 'Pause music');
+    sound.setAttribute('aria-pressed', String(!audio.paused));
+  }
+  sound.addEventListener('click', async () => {
+    get('audioError').hidden = true;
+    if (!audio.paused) return audio.pause();
+    try { await audio.play(); }
+    catch (error) { if (error.name !== 'AbortError') get('audioError').hidden = false; }
+  });
+  audio.addEventListener('playing', musicState);
+  audio.addEventListener('pause', musicState);
+  populate();
+  tick();
+  navigate();
+  setInterval(tick, 1000);
+  window.addEventListener('hashchange', navigate);
+  document.addEventListener('visibilitychange', tick);
+})();
