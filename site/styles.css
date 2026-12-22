@@ -245,3 +245,170 @@ button{touch-action:manipulation}
 /* Keep removed decorative quote sections hidden if an older page copy is opened. */
 .home-quote,.home-footer,.christmas-note,.christmas-footer{display:none!important}
 .nav-link small{display:none!important}
+
+
+/* Quiet editorial direction: less gloss, more like a personal book. */
+:root{
+  --bg:#191619;
+  --panel:#211d20;
+  --panel2:#292327;
+  --ink:#eee6e3;
+  --muted:#aa9da0;
+  --rose:#d99aaa;
+  --rose2:#bd8191;
+  --line:rgba(238,220,224,.13);
+}
+html{background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+}
+.ambient{display:none}
+.topbar{
+  background:var(--bg);
+  backdrop-filter:none;
+  border-bottom:1px solid var(--line);
+}
+.menu-button{
+  border:0;
+  border-radius:4px;
+  background:transparent;
+}
+.menu-button span{width:19px;height:1px}
+.brand{font-size:18px;letter-spacing:0}
+.top-mark{font-size:10px;letter-spacing:1px}
+.page{padding-top:clamp(48px,7vw,76px)}
+.eyebrow{
+  font-size:9px;
+  letter-spacing:1.8px;
+  font-weight:500;
+}
+.home-page .eyebrow{
+  border:0;
+  border-radius:0;
+  padding:0;
+  background:none;
+}
+.home-page .tiny-heart{font-size:13px}
+h1{
+  letter-spacing:-1.8px;
+  font-weight:400;
+}
+h1 em{color:#d99aaa}
+.countdown-card,.christmas-count-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:none;
+}
+.countdown-card:before,.countdown-card:after,
+.christmas-count-card:before,.christmas-count-card:after{display:none}
+.card-top{font-size:9px;letter-spacing:1.2px}
+.live-dot{color:#a9c7b1}
+.count-grid strong,.christmas-count-grid strong{font-weight:400}
+.count-grid i,.christmas-count-grid i{color:#806d75}
+.date-line,.christmas-date{color:#bba8ae;letter-spacing:1.4px}
+.drawer{
+  background:#211d20;
+  box-shadow:8px 0 30px #0003;
+}
+.drawer-head{color:var(--muted);letter-spacing:1.5px}
+.drawer nav{gap:3px}
+.nav-link{
+  border:0;
+  border-radius:5px;
+  padding:14px 10px;
+}
+.nav-link.active,.nav-link:hover{
+  background:#ffffff08;
+  border-color:transparent;
+}
+.nav-link>span:first-child{color:var(--rose);font-size:22px}
+.nav-link b{font-size:16px}
+.scrim{background:#080608a6}
+.sub-page{padding-top:clamp(46px,6vw,66px)}
+.section-toolbar{
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-top:34px;
+  font-size:11px;
+}
+.book-card,.letter-card,.chapter-panel,.chapter-reading,.letter-reader-sheet{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:9px;
+  box-shadow:none;
+}
+.book-card,.letter-card{padding:21px}
+.book-spine{height:2px;width:26px;border-radius:0;background:var(--rose)}
+.book-card h3,.letter-card h3{font-size:22px;font-weight:400}
+.book-card p,.letter-card p{font-size:13px;line-height:1.75}
+.text-button{
+  color:var(--rose);
+  font-size:12px;
+  border-bottom:1px solid #d99aaa66;
+  border-radius:0;
+}
+.empty-state{
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.empty-icon{font-size:30px}
+.empty-state h2{font-weight:400}
+.primary-button{
+  background:#694957;
+  border:1px solid #876170;
+  border-radius:5px;
+  box-shadow:none;
+  font-weight:500;
+}
+.primary-button:hover{filter:brightness(1.08);transform:none}
+.part-tab{
+  border-radius:6px;
+  background:transparent;
+}
+.part-tab.active{
+  background:#30262b;
+  border-color:#8f6877;
+}
+.chapter-panel,.chapter-reading{background:var(--panel)}
+.chapter-link{border-radius:4px}
+.chapter-link.active,.chapter-link:hover{background:#ffffff08}
+.letter-reader-sheet{max-width:760px}
+.letter-reader-sheet>.eyebrow{font-weight:500}
+.letter-reader-signoff{font-size:20px}
+.open-when-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:none;
+}
+.open-when-card:before{display:none}
+.open-when-envelope{
+  width:32px;height:32px;
+  border-radius:5px;
+  background:transparent;
+  border-color:var(--line);
+}
+.open-when-card h3{font-weight:400}
+.open-when-card .open-when-action{
+  font-size:10px;
+  letter-spacing:.8px;
+  text-transform:none;
+}
+.christmas-page{text-align:center}
+.christmas-sparkle{display:none}
+.christmas-count-card{margin-top:32px}
+.toast{border-radius:6px;box-shadow:none}
+@media(max-width:700px){
+  .topbar{height:60px}
+  .home-page{padding-top:34px}
+  .home-page h1{letter-spacing:-1.5px}
+  .countdown-card{margin-top:30px;border-radius:9px}
+  .sub-page h1{letter-spacing:-1.4px}
+  .book-card,.letter-card{border-radius:8px}
+  .letter-reader-sheet{border-radius:8px;box-shadow:none}
+  .chapter-panel,.chapter-reading{border-radius:8px}
+  .open-when-card{min-height:132px;border-radius:8px}
+  .christmas-count-card{border-radius:9px}
+}
