@@ -37,3 +37,15 @@ button,input,textarea{font:inherit}button{cursor:pointer}.ambient{position:fixed
 
 .editor-modal:not(.reading-mode)>h2{display:block}
 .editor-modal.reading-mode .editor-fields{display:none}
+
+/* Full-page letter reader, matching the Lessons book experience */
+.letter-reader-page{width:min(900px,calc(100% - 40px));padding-top:34px}
+.letter-reader-sheet{margin:25px auto 0;max-width:800px;padding:clamp(28px,6vw,68px);border:1px solid #e8a0b333;border-radius:17px;background:linear-gradient(145deg,#2c2230,#211b25);box-shadow:0 22px 65px #0002}
+.letter-reader-sheet>.eyebrow{margin-bottom:30px}
+.letter-reader-date{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:13px}
+.letter-reader-sheet h1{font:400 clamp(38px,6vw,58px)/1.08 Georgia,serif;letter-spacing:-1px;margin:0 0 34px}
+.letter-reader-body{max-width:660px;font:clamp(17px,2vw,19px)/1.95 Georgia,"Times New Roman",serif;color:#eee3e8}
+.letter-reader-body p{margin:0 0 1.35em;text-wrap:pretty}
+.letter-reader-body p+p{text-indent:1.2em}
+.letter-reader-signoff{text-align:center;color:var(--rose);font:26px Georgia,serif;padding:22px 0 0}
+@media(max-width:600px){.letter-reader-page{padding-top:24px}.letter-reader-sheet{margin-top:18px;padding:28px 22px;border-radius:14px}.letter-reader-sheet h1{margin-bottom:25px}.letter-reader-body{font-size:17px;line-height:1.85}}
