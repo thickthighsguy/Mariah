@@ -2,7 +2,36 @@
 const $=id=>document.getElementById(id),start=new Date('2026-07-29T04:03:00-04:00'),store={books:'mariah_books_v1',letters:'mariah_letters_v1'};
 let books=read(store.books),letters=read(store.letters),mode='letter',activePart=0,activeChapter=0;
 const septemberLetter={id:'september-25',title:'Sweetheart',date:'September 25',description:"Sweetheart, Im not going to sit here and lecture you about suicide, or freak out like a parent would. I am upset about it, but not because im mad, im geneuely sad that I cant be there for you. I know that the world feels heavy, and I know its felt like that for a very long time, but I know that your a very strong girl, and your realy smart. I think ive talked about this before, and at this point It probably sound old. But not a single thing in this world lasts forever. And that goes for good and bad things. Times change, pain changes, happiness changes. And eventually, so will this situation. I know its realy hard right now, and I dont think you understand how badly I wish i could hold you and just let you cry. Suicide, its a hard thing to talk about. I understand it fully. And I understand that it doesnt realy go away, even when your happy. I just want you to know, that I want you here, and I want to be able to hold my beutiful girlfriend one day, and grow old with that gorgeous woman. I will always be here for you, and I love you, just please dont take yourself away from me when its not your time yet.",locked:true};
-const octoberLetter={id:'october-27',title:'I love you',date:'October 27',description:"I love you, and that means I love who you were before, who you are now, and who you will be. Every time I say I love you, it is a promise to just that. To stand by you and be with you, through everything that comes our way. I love you, with all my heart, and I love every part of you. I love your smile, and all the pain you hide behind it. I love your eyes, and all the thaughts that creep through your mind. I love your soul, and all the things it has went through, you are my angel, and I love every part that makes you, even the parts that you would see as imperfections",locked:true};if(!letters.some(l=>l.id===octoberLetter.id)){letters.unshift(octoberLetter);write();}if(!letters.some(l=>l.id===septemberLetter.id)){letters.unshift(septemberLetter);write();}
+const octoberLetter={id:'october-27',title:'I love you',date:'October 27',description:"I love you, and that means I love who you were before, who you are now, and who you will be. Every time I say I love you, it is a promise to just that. To stand by you and be with you, through everything that comes our way. I love you, with all my heart, and I love every part of you. I love your smile, and all the pain you hide behind it. I love your eyes, and all the thaughts that creep through your mind. I love your soul, and all the things it has went through, you are my angel, and I love every part that makes you, even the parts that you would see as imperfections",locked:true};
+const novemberLetter={id:'november-30',title:'My dear Mariah',date:'November 30',description:`My dear Mariah,
+From the time, when we first spoke, i asked you question, questions that I tried to understand how you loved, and how you worked.
+For weeks, my writings, we’re centered around questions, of what love is, and what love could be.
+Something, that attracted me too you, was the simple fact, that you listened, and you never pretended to understand something you didnt, you gave an explanation to me, but you always achnoledged that it may not be what I meant.
+I admired your mind, the way you walked yourself through things, and I enjoyed seeing how you loved my writings.
+And day by day, I found myself writing more and more, you encouraged my exploration of love, pain, and my own traumas.
+You have said before, that you wish you could talk to me, and help me.
+And in complete honesty, you simply enjoying, attempting to understand, and care about my writings, showed the deepest love I have ever felt.
+I think you saw that too, for you ask time and time again to read more of my work, and I am saddened to say that I do not write like I used to.
+My books were about finding love, the meaning of it, the reasons for it, and all of the rest of the questions love comes and asks of you.
+And I found, that every answer I got, was you.
+I fell in love with you, because you were understanding, you were compassionate, but most importantly you were you.
+You never pretended, you were always simply you.
+I grew to understand you, and that made my love for you grow even more, the calming tone of your voice, knowing the pain behind it.
+Looking into your beutiful eyes, and knowing the things you hide behind them.
+You are my love, and I love every part of you, and ive said this before, but there isnt a single part of you I dont love.
+Recently, youve been having issues with yourself, saying you dont understand how I can love you, or how I can find you beutiful.
+I think the simplest answer is the wrong answer, I could tell you, that I simply love you, and that you are my perfect person.
+But you arent perfect, and the right answer isnt simple.
+I love you, because for weeks and weeks, I spoke to you as a friend, and showed you compassion.
+You returned the same, and I invested myself into my writing, and I saw how you reacted to my writing, reacted to me.
+And I saw something in you that I have never seen in anyone ever before.
+I saw you, every part of you, and i saw someone, who was in so much pain, but still showed so much care.
+You loved my writings, and I loved writing them for you.
+And I think somewhere along the way, my writings turned into me, saying that I loved you.
+And I think that’s the best answer to why I love you, because I found a girl, who completes me, and loves me for me.
+And I love you, for you.`,locked:true};
+if(!letters.some(l=>l.id===novemberLetter.id)){letters.unshift(novemberLetter);write();}
+if(!letters.some(l=>l.id===octoberLetter.id)){letters.unshift(octoberLetter);write();}if(!letters.some(l=>l.id===septemberLetter.id)){letters.unshift(septemberLetter);write();}
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
 function write(){localStorage.setItem(store.books,JSON.stringify(books));localStorage.setItem(store.letters,JSON.stringify(letters))}
 function tick(){let ms=Math.max(0,Date.now()-start.getTime()),d=Math.floor(ms/86400000);ms%=86400000;let h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);$('days').textContent=d.toLocaleString();$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
