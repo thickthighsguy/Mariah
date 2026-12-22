@@ -172,21 +172,67 @@
 
   const audio = get('music');
   const sound = get('sound');
+  const volume = 0.15;
+  let mixer;
+  // Set the level before the first play request, including on the offline copy.
+  try { audio.volume = volume; } catch { /* Some phones use hardware volume only. */ }
   function musicState() {
     sound.setAttribute('aria-label', audio.paused ? 'Play music' : 'Pause music');
     sound.setAttribute('aria-pressed', String(!audio.paused));
   }
-  sound.addEventListener('click', async () => {
+  function waitForInteraction() {
+    document.addEventListener('click', firstInteraction);
+    document.addEventListener('keydown', firstInteraction);
+  }
+  function stopWaiting() {
+    document.removeEventListener('click', firstInteraction);
+    document.removeEventListener('keydown', firstInteraction);
+  }
+  function firstInteraction(event) {
+    if (sound.contains(event.target) || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.type === 'keydown' && ['Escape', 'Shift', 'CapsLock'].includes(event.key)) return;
+    stopWaiting();
+    if (audio.paused) playMusic(true);
+  }
+  async function playMusic(interactive) {
     get('audioError').hidden = true;
-    if (!audio.paused) return audio.pause();
-    try { await audio.play(); }
-    catch (error) { if (error.name !== 'AbortError') get('audioError').hidden = false; }
+    try {
+      // When the element's volume is read-only, attenuate the track with Web Audio.
+      if (audio.volume > volume + 0.01) {
+        if (!mixer) {
+          const Context = window.AudioContext || window.webkitAudioContext;
+          const context = new Context();
+          const gain = context.createGain();
+          gain.gain.value = volume;
+          gain.connect(context.destination);
+          context.createMediaElementSource(audio).connect(gain);
+          mixer = context;
+        }
+        if (mixer.state !== 'running') {
+          if (!interactive) return waitForInteraction();
+          await mixer.resume();
+        }
+      }
+      await audio.play();
+    } catch (error) {
+      if (!interactive && error.name === 'NotAllowedError') {
+        waitForInteraction();
+      } else if (error.name !== 'AbortError') {
+        get('audioError').hidden = false;
+      }
+    }
+  }
+  sound.addEventListener('click', () => {
+    stopWaiting();
+    if (audio.paused) playMusic(true);
+    else audio.pause();
   });
-  audio.addEventListener('playing', musicState);
+  audio.addEventListener('play', musicState);
   audio.addEventListener('pause', musicState);
   populate();
   tick();
   navigate();
+  playMusic(false);
   setInterval(tick, 1000);
   window.addEventListener('hashchange', navigate);
   document.addEventListener('visibilitychange', tick);
