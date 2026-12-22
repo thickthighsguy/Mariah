@@ -241,3 +241,7 @@ button{touch-action:manipulation}
  .christmas-footer{margin-top:40px}
 }
 @media(max-width:380px){.christmas-count-grid strong{font-size:26px}.christmas-count-grid{gap:3px}}
+
+/* Remove decorative quote and footer sections; keep the page focused on content */
+.home-quote,.home-footer,.drawer-note,.christmas-note,.christmas-footer{display:none!important}
+.nav-link small{display:none!important}
