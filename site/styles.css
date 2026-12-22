@@ -34,3 +34,6 @@ button,input,textarea{font:inherit}button{cursor:pointer}.ambient{position:fixed
 .editor-modal.reading-mode>.eyebrow{margin-bottom:2px}
 .editor-fields{display:contents}
 @media(max-width:600px){.modal-backdrop{padding:8px}.editor-modal{max-height:94dvh;padding:24px 20px 20px;border-radius:17px}.letter-reading{padding:25px 2px 4px}.letter-reading h2{margin-bottom:23px}.reading-body{font-size:17px;line-height:1.85}.reading-body p{margin-bottom:1.2em}.editor-modal .modal-close{right:13px;top:12px}}
+
+.editor-modal:not(.reading-mode)>h2{display:block}
+.editor-modal.reading-mode .editor-fields{display:none}
