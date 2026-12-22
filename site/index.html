@@ -13,6 +13,8 @@
       <button class="nav-link active" data-page="home"><span>⌂</span><span><b>Home</b><small>Where our story lives</small></span></button>
       <button class="nav-link" data-page="books"><span>▤</span><span><b>My Books</b><small>Words and worlds I've made</small></span></button>
       <button class="nav-link" data-page="letters"><span>♡</span><span><b>Her Letters</b><small>Things I want you to read again</small></span></button>
+      <button class="nav-link" data-page="open-when"><span>✉</span><span><b>Open When</b><small>Letters for different moments</small></span></button>
+      <button class="nav-link" data-page="christmas"><span>✧</span><span><b>Christmas</b><small>Counting down to our day</small></span></button>
     </nav><div class="drawer-note">A place for the things<br>we never want to lose.</div>
   </aside><div class="scrim" id="scrim"></div>
   <main id="app" class="page-shell">
@@ -34,6 +36,40 @@
       <p class="intro">Letters for the days you need a reminder, the days you feel loved, and every day in between.</p>
       <div class="section-toolbar"><span id="letterCount">0 letters</span></div><div class="letter-list" id="lettersList"></div>
       <div class="empty-state" id="lettersEmpty"><div class="empty-icon">♡</div><h2>Nothing here just yet.</h2><p>The first letter can be waiting whenever you're ready.</p></div>
+    </section>
+    <section class="page sub-page open-when-page" data-view="open-when" hidden>
+      <div class="eyebrow">FOR EVERY KIND OF DAY</div><h1>Open <em>when...</em></h1>
+      <p class="intro">Little letters for the moments when you need just the right words.</p>
+      <div class="section-toolbar"><span id="openWhenCount">A LITTLE SOMETHING FOR EVERY MOMENT</span></div>
+      <div class="open-when-grid" id="openWhenList"></div>
+      <div class="empty-state" id="openWhenEmpty"><div class="empty-icon">✉</div><h2>These letters are waiting.</h2><p>I'll add them here as they're written.</p></div>
+    </section>
+    <section class="page sub-page christmas-page" data-view="christmas" hidden>
+      <div class="christmas-sparkle">✧</div><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+      <h1>Until <em>Christmas.</em></h1>
+      <p class="intro">One more little thing to look forward to. Counting down to December 25.</p>
+      <div class="christmas-count-card">
+        <div class="christmas-label">CHRISTMAS IS IN</div>
+        <div class="christmas-count-grid">
+          <div><strong id="christmasDays">00</strong><span>days</span></div><i>:</i>
+          <div><strong id="christmasHours">00</strong><span>hours</span></div><i>:</i>
+          <div><strong id="christmasMinutes">00</strong><span>minutes</span></div><i>:</i>
+          <div><strong id="christmasSeconds">00</strong><span>seconds</span></div>
+        </div>
+        <div class="christmas-date">DECEMBER 25, 2026 <span>♡</span></div>
+      </div>
+      <div class="christmas-note"><span>“</span><p>The best gifts aren't always wrapped. Sometimes they're the people who make everything feel a little more special.</p></div>
+      <div class="christmas-footer">A little countdown, made just for you <span>♡</span></div>
+    </section>
+    <section class="page reader-page open-when-reader" data-view="open-when-reader" hidden>
+      <button class="back-link" id="backToOpenWhen">← Back to Open When</button>
+      <article class="letter-reader-sheet">
+        <div class="eyebrow">OPEN THIS WHEN YOU NEED IT</div>
+        <div class="letter-reader-date" id="openWhenReaderDate"></div>
+        <h1 id="openWhenReaderTitle"></h1>
+        <div class="letter-reader-body" id="openWhenReaderBody"></div>
+        <div class="letter-reader-signoff">♡</div>
+      </article>
     </section>
     <section class="page reader-page" data-view="lessons" hidden>
       <button class="back-link" id="backToBooks">← Back to books</button>
