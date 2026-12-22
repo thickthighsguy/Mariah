@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17131b">
+  <title>For Mariah</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17131b;color:#f8edf0;font:16px system-ui,sans-serif}
+    main{text-align:center;padding:32px}.heart{font-size:38px;color:#e99aaf;animation:pulse 1.4s infinite}.muted{color:#b8aab2;font-size:13px}
+    @keyframes pulse{50%{transform:scale(1.16)}} 
+  </style>
+</head>
+<body>
+  <main><div class="heart">♡</div><h1>Something made with love</h1><p class="muted" id="status">Opening your little corner of the world…</p></main>
+  <script>
+    (async()=>{
+      const base='https://raw.githubusercontent.com/thickthighsguy/Mariah/main/site/';
+      try{
+        const [html,css,js]=await Promise.all(['index.html','styles.css','script.js'].map(async f=>{const r=await fetch(base+f,{cache:'no-store'});if(!r.ok)throw new Error('Could not load '+f);return r.text()}));
+        const doc=new DOMParser().parseFromString(html,'text/html');
+        document.title=doc.title||'For Mariah';
+        const style=document.createElement('style');style.textContent=css;document.head.append(style);
+        document.body.innerHTML=doc.body.innerHTML;
+        const script=document.createElement('script');script.textContent=js;document.body.append(script);
+      }catch(e){document.getElementById('status').textContent='Could not load the app. Check your internet connection and try again.';console.error(e)}
+    })();
+  </script>
+</body>
+</html>
