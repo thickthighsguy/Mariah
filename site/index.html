@@ -8,46 +8,45 @@
     <a class="brand" href="#" data-page="home">for the two of us<span>♡</span></a><div class="top-mark">M + D</div>
   </header>
   <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head"><span>OUR LITTLE WORLD</span><button id="closeMenu" aria-label="Close menu">×</button></div>
+    <div class="drawer-head"><span>MENU</span><button id="closeMenu" aria-label="Close menu">×</button></div>
     <nav>
-      <button class="nav-link active" data-page="home"><span>⌂</span><span><b>Home</b><small>Where our story lives</small></span></button>
-      <button class="nav-link" data-page="books"><span>▤</span><span><b>My Books</b><small>Words and worlds I've made</small></span></button>
-      <button class="nav-link" data-page="letters"><span>♡</span><span><b>Her Letters</b><small>Things I want you to read again</small></span></button>
-      <button class="nav-link" data-page="open-when"><span>✉</span><span><b>Open When</b><small>Letters for different moments</small></span></button>
-      <button class="nav-link" data-page="christmas"><span>✧</span><span><b>Christmas</b><small>Counting down to our day</small></span></button>
-    </nav><div class="drawer-note">A place for the things<br>we never want to lose.</div>
+      <button class="nav-link active" data-page="home"><span>⌂</span><span><b>Home</b></span></button>
+      <button class="nav-link" data-page="books"><span>▤</span><span><b>My Books</b></span></button>
+      <button class="nav-link" data-page="letters"><span>♡</span><span><b>Her Letters</b></span></button>
+      <button class="nav-link" data-page="open-when"><span>✉</span><span><b>Open When</b></span></button>
+      <button class="nav-link" data-page="christmas"><span>✧</span><span><b>Christmas</b></span></button>
+    </nav>
   </aside><div class="scrim" id="scrim"></div>
   <main id="app" class="page-shell">
     <section class="page home-page" data-view="home">
       <div class="eyebrow"><span class="tiny-heart">♡</span> THE BEGINNING OF US</div><h1>Some moments<br>stay <em>forever.</em></h1>
-      <p class="intro">Ours started with a few words, in the quiet of the early morning.</p>
+      
       <div class="countdown-card"><div class="card-top"><span>TIME SINCE YOU SAID IT BACK</span><span class="live-dot">● LIVE</span></div>
         <div class="count-grid"><div><strong id="days">0</strong><span>days</span></div><i>:</i><div><strong id="hours">00</strong><span>hours</span></div><i>:</i><div><strong id="minutes">00</strong><span>minutes</span></div><i>:</i><div><strong id="seconds">00</strong><span>seconds</span></div></div>
         <div class="date-line"><span>JULY 29, 2026</span><span>4:03 AM</span></div>
-      </div><div class="home-quote"><span class="quote-mark">“</span><p>And just like that, the words I'd been waiting to hear became part of our story.</p><span class="quote-credit">A MOMENT THAT BECAME OURS</span></div>
-      <div class="home-footer">made with love, for Mariah <span>♡</span></div>
+      </div>
     </section>
     <section class="page sub-page" data-view="books" hidden><div class="eyebrow">THE THINGS I'VE WRITTEN</div><h1>My <em>books.</em></h1>
-      <p class="intro">A little shelf for the stories, chapters, and worlds I've put into words.</p>
+      
       <div class="section-toolbar"><span id="bookCount">0 books</span></div><div class="item-grid" id="booksList"></div>
       <div class="empty-state" id="booksEmpty"><div class="empty-icon">▤</div><h2>The shelf is waiting.</h2><p>Your books will live here.</p></div>
     </section>
     <section class="page sub-page" data-view="letters" hidden><div class="eyebrow">WORDS I WANT YOU TO KEEP</div><h1>For <em>you.</em></h1>
-      <p class="intro">Letters for the days you need a reminder, the days you feel loved, and every day in between.</p>
+      
       <div class="section-toolbar"><span id="letterCount">0 letters</span></div><div class="letter-list" id="lettersList"></div>
       <div class="empty-state" id="lettersEmpty"><div class="empty-icon">♡</div><h2>Nothing here just yet.</h2><p>The first letter can be waiting whenever you're ready.</p></div>
     </section>
     <section class="page sub-page open-when-page" data-view="open-when" hidden>
       <div class="eyebrow">FOR EVERY KIND OF DAY</div><h1>Open <em>when...</em></h1>
       <p class="intro">Little letters for the moments when you need just the right words.</p>
-      <div class="section-toolbar"><span id="openWhenCount">A LITTLE SOMETHING FOR EVERY MOMENT</span></div>
+      <div class="section-toolbar"><span id="openWhenCount">0 LETTERS</span></div>
       <div class="open-when-grid" id="openWhenList"></div>
       <div class="empty-state" id="openWhenEmpty"><div class="empty-icon">✉</div><h2>These letters are waiting.</h2><p>I'll add them here as they're written.</p></div>
     </section>
     <section class="page sub-page christmas-page" data-view="christmas" hidden>
       <div class="christmas-sparkle">✧</div><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
       <h1>Until <em>Christmas.</em></h1>
-      <p class="intro">One more little thing to look forward to. Counting down to December 25.</p>
+      
       <div class="christmas-count-card">
         <div class="christmas-label">CHRISTMAS IS IN</div>
         <div class="christmas-count-grid">
@@ -58,8 +57,6 @@
         </div>
         <div class="christmas-date">DECEMBER 25, 2026 <span>♡</span></div>
       </div>
-      <div class="christmas-note"><span>“</span><p>The best gifts aren't always wrapped. Sometimes they're the people who make everything feel a little more special.</p></div>
-      <div class="christmas-footer">A little countdown, made just for you <span>♡</span></div>
     </section>
     <section class="page reader-page open-when-reader" data-view="open-when-reader" hidden>
       <button class="back-link" id="backToOpenWhen">← Back to Open When</button>
