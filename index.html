@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b4935">
+<title>Mariah — Field Notes</title>
+<style>
+:root{--cloth:#77745a;--cloth-dark:#4d503c;--thread:#c5b894;--ink:#302d24;--muted:#625b46;--rust:#8a5138}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#28291f;color:var(--ink)}
+body{min-height:100svh;display:grid;place-items:center;padding:clamp(12px,3vw,42px);font-family:Georgia,"Times New Roman",serif;background:
+radial-gradient(ellipse at 50% 42%,#55513d 0,#343528 58%,#202219 100%)}
+.book{position:relative;width:min(100%,1040px);min-height:min(760px,calc(100svh - 48px));padding:clamp(13px,2.3vw,25px);background:
+repeating-linear-gradient(8deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+repeating-linear-gradient(98deg,rgba(20,24,17,.11) 0 1px,transparent 1px 3px),
+linear-gradient(135deg,#858064,#68674e 48%,#55563f);
+border:1px solid #28291f;box-shadow:0 25px 70px #0009, inset 0 0 45px #25271966;border-radius:5px}
+.book:before{content:"";position:absolute;inset:9px;border:1px dashed rgba(218,204,164,.62);pointer-events:none}
+.spine{position:absolute;top:0;bottom:0;left:clamp(28px,5vw,58px);width:13px;background:linear-gradient(90deg,#34362899,#c0b18a22,#27291f66);box-shadow:5px 0 8px #2224,-5px 0 8px #2223}
+.cover{position:relative;min-height:calc(min(760px,100svh - 48px) - 50px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(52px,9vw,100px) clamp(25px,9vw,110px);border:1px solid #3c3d2d;border-radius:2px;background:
+repeating-linear-gradient(0deg,transparent 0 2px,#25291d12 2px 3px),
+repeating-linear-gradient(90deg,#d5cba008 0 1px,transparent 1px 4px),
+radial-gradient(ellipse at 50% 35%,#a49b7755,transparent 65%),#77745a;
+box-shadow:inset 0 0 50px #292b1d55}
+.cover:after{content:"";position:absolute;inset:15px;border:1px solid #c8bd9a66;pointer-events:none}
+.kicker{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#e0d4b1;margin-bottom:26px}
+.emblem{width:clamp(92px,15vw,145px);height:auto;opacity:.83;margin-bottom:22px;filter:drop-shadow(1px 2px 0 #d4c7a344)}
+h1{font-weight:normal;font-size:clamp(3.2rem,10vw,7rem);line-height:.9;letter-spacing:-.055em;margin:0;color:#28291f;text-shadow:0 1px #b8ad8a}
+.subtitle{margin:22px 0 0;font-size:clamp(1rem,2.3vw,1.3rem);font-style:italic;color:#393729}
+.rule{width:110px;height:1px;background:#39372988;margin:32px auto 24px}
+.note{max-width:420px;font-size:1rem;line-height:1.8;color:#353426}
+.enter{margin-top:34px;padding:13px 25px;border:1px solid #393729;background:#39372912;color:#302d24;font:italic 1rem Georgia,serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .2s}
+.enter:hover,.enter:focus-visible{background:#39372922;transform:translateY(-2px);outline:1px dashed #393729}
+.folio{position:absolute;bottom:31px;right:clamp(35px,6vw,70px);font-size:.68rem;letter-spacing:.16em;color:#ded1ad}
+@media(max-width:560px){body{padding:8px}.book{min-height:calc(100svh - 16px);padding:12px}.cover{min-height:calc(100svh - 40px);padding:60px 25px}.spine{left:25px;width:8px}.note{font-size:.95rem}.kicker{letter-spacing:.2em}}
+</style>
+</head>
+<body>
+<main class="book" aria-label="A handmade field notebook">
+<div class="spine" aria-hidden="true"></div>
+<section class="cover">
+<div class="kicker">A little book, kept close</div>
+<svg class="emblem" viewBox="0 0 160 130" role="img" aria-label="A small hand-drawn dragon emblem">
+<g fill="none" stroke="#302d24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 93c12-15 20-20 33-23-9-9-10-20-4-29 4 12 12 16 21 17 13-15 31-19 48-11l17-10-5 19c8 9 9 20 4 30-7 13-21 18-37 14-11 10-24 13-37 7l-18 9 5-17z"/>
+<path d="M53 70c-3-18 3-31 17-40-2 12 1 19 10 26M89 51c8-13 20-20 35-21-7 8-10 16-9 24M68 91c9-7 17-9 26-6M111 72l8 3-7 4M42 97l-13 12M58 105l-4 12M125 96l10 8"/>
+<circle cx="113" cy="61" r="1.8" fill="#302d24"/>
+<path d="M74 28l-2-12 10 9M91 31l4-13 7 12"/>
+</g></svg>
+<h1>Mariah</h1>
+<p class="subtitle">notes from my corner of the world</p>
+<div class="rule"></div>
+<p class="note">A place for the things worth keeping.<br>Stories, little discoveries, and pieces of a life.</p>
+<button class="enter" type="button" onclick="document.querySelector('.note').textContent='The next page is waiting to be written.'">Turn the page</button>
+<div class="folio">FIELD NOTES · NO. 01</div>
+</section>
+</main>
+</body>
+</html>
