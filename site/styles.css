@@ -27,3 +27,110 @@ button,input,textarea{font:inherit}button{cursor:pointer}.ambient{position:fixed
 .letter-reader-body p+p{text-indent:1.2em}
 .letter-reader-signoff{text-align:center;color:var(--rose);font:26px Georgia,serif;padding:22px 0 0}
 @media(max-width:600px){.letter-reader-page{padding-top:24px}.letter-reader-sheet{margin-top:18px;padding:28px 22px;border-radius:14px}.letter-reader-sheet h1{margin-bottom:25px}.letter-reader-body{font-size:17px;line-height:1.85}}
+
+
+/* Mobile-first layout refinement */
+:root{color-scheme:dark;--mobile-gutter:clamp(18px,5.2vw,28px)}
+html{min-width:320px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;min-height:100svh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.page{width:min(850px,calc(100% - 2 * var(--mobile-gutter)))}
+.reader-page,.letter-reader-page{width:min(1100px,calc(100% - 2 * var(--mobile-gutter)))}
+.topbar{padding-left:var(--mobile-gutter);padding-right:var(--mobile-gutter)}
+.menu-button{flex:0 0 44px;min-width:44px;min-height:44px}
+.drawer{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.nav-link{min-height:58px}
+.page[hidden],.reader-page[hidden]{display:none!important}
+.book-card,.letter-card,.countdown-card,.letter-reader-sheet,.chapter-panel,.chapter-reading{min-width:0}
+.item-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.letter-card{overflow-wrap:anywhere}
+.text-button,.reader-nav,.primary-button,.part-tab,.chapter-link,.back-link{touch-action:manipulation}
+.back-link{min-height:44px;display:inline-flex;align-items:center}
+.reader-nav,.primary-button{min-height:44px}
+.chapter-link{min-height:44px}
+.part-tab{min-height:58px}
+.letter-reader-body,.chapter-body{overflow-wrap:anywhere;word-break:normal}
+.letter-reader-body p,.chapter-body p{orphans:3;widows:3}
+@media(max-width:700px){
+  .topbar{height:64px}
+  .brand{font-size:17px}
+  .top-mark{font-size:9px;letter-spacing:1.5px}
+  .page{padding-top:clamp(42px,10vw,58px);padding-bottom:42px}
+  .home-page{display:flex;flex-direction:column;align-items:center}
+  .home-page h1{font-size:clamp(48px,13vw,68px);line-height:.99;letter-spacing:-1.8px;margin:22px 0 16px}
+  .intro{font-size:15px;line-height:1.75;padding:0 3px}
+  .countdown-card{width:100%;margin-top:34px;padding:22px 14px 18px;border-radius:16px}
+  .card-top{gap:8px;font-size:8px;letter-spacing:1.1px}
+  .count-grid{width:100%;gap:clamp(5px,2.2vw,12px);margin:25px 0 20px}
+  .count-grid div{flex:1}
+  .count-grid strong{font-size:clamp(30px,8.5vw,47px);letter-spacing:-1.4px}
+  .count-grid span{font-size:8px;letter-spacing:.8px;margin-top:8px}
+  .count-grid i{font-size:17px}
+  .date-line{font-size:9px;letter-spacing:1.3px;gap:12px;flex-wrap:wrap}
+  .home-quote{margin:42px auto 0;padding:0 10px}
+  .home-quote p{font-size:20px;line-height:1.6}
+  .home-footer{margin-top:46px;padding-bottom:8px}
+  .sub-page{padding-top:clamp(42px,9vw,58px)}
+  .sub-page h1{font-size:clamp(46px,12vw,64px);margin:16px 0 14px}
+  .section-toolbar{margin:30px 0 16px;min-height:34px}
+  .item-grid{grid-template-columns:1fr;gap:12px}
+  .book-card,.letter-card{padding:20px;border-radius:14px}
+  .book-card h3,.letter-card h3{font-size:22px}
+  .book-card p,.letter-card p{font-size:13px;line-height:1.7}
+  .letter-list{gap:12px}
+  .letter-card .letter-preview{-webkit-line-clamp:3}
+  .card-actions{margin-top:16px}
+  .text-button{font-size:13px;min-height:42px;padding:8px 4px}
+  .empty-state{padding:48px 18px}
+  .reader-page{padding-top:16px}
+  .reader-heading{padding:22px 0 24px}
+  .reader-heading h1{font-size:clamp(44px,12vw,62px);line-height:1.02}
+  .part-switch{grid-template-columns:1fr;gap:8px;margin:8px 0 16px}
+  .part-tab{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;font-size:16px}
+  .part-tab span{display:inline-block;min-width:54px;margin:0;font-size:9px}
+  .reader-layout{display:flex;flex-direction:column;gap:12px}
+  .chapter-panel{width:100%;max-height:none;padding:14px;border-radius:13px}
+  .chapter-panel-label{margin:0 0 9px 4px}
+  #chapterList{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 7px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .chapter-link{flex:0 0 auto;width:auto;min-height:42px;max-width:230px;white-space:nowrap;padding:9px 12px;border:1px solid transparent;scroll-snap-align:start}
+  .chapter-link span{min-width:auto}
+  .chapter-reading{width:100%;padding:25px 21px 20px;min-height:0;border-radius:14px}
+  .chapter-kicker{font-size:9px;line-height:1.6;letter-spacing:1.5px;margin-bottom:14px}
+  .chapter-reading h2{font-size:clamp(31px,8vw,42px);line-height:1.13;margin-bottom:23px}
+  .chapter-body{font-size:17px;line-height:1.85}
+  .chapter-nav{margin-top:30px;padding-top:15px;gap:8px}
+  .reader-nav{padding:10px 12px;font-size:11px;white-space:nowrap}
+  .chapter-nav span{font-size:8px;letter-spacing:.6px;text-align:center}
+  .letter-reader-page{padding-top:16px}
+  .letter-reader-sheet{width:100%;margin-top:12px;padding:30px 22px 24px;border-radius:14px}
+  .letter-reader-sheet>.eyebrow{font-size:9px;letter-spacing:2px;margin-bottom:26px}
+  .letter-reader-date{font-size:9px;letter-spacing:1.5px}
+  .letter-reader-sheet h1{font-size:clamp(37px,10vw,52px);line-height:1.08;letter-spacing:-.8px;margin:0 0 25px}
+  .letter-reader-body{font-size:17px;line-height:1.9}
+  .letter-reader-body p{margin-bottom:1.25em}
+}
+@media(max-width:380px){
+  .topbar{height:60px}
+  .brand{font-size:15px}
+  .top-mark{font-size:8px}
+  .page{width:calc(100% - 32px)}
+  .reader-page,.letter-reader-page{width:calc(100% - 32px)}
+  .countdown-card{padding-left:9px;padding-right:9px}
+  .count-grid{gap:4px}
+  .count-grid strong{font-size:clamp(27px,8vw,34px)}
+  .count-grid span{font-size:7px;letter-spacing:.5px}
+  .count-grid i{font-size:14px}
+  .chapter-reading{padding:22px 17px 18px}
+  .chapter-nav{flex-wrap:wrap}
+  .chapter-nav span{order:3;flex-basis:100%}
+  .letter-reader-sheet{padding-left:18px;padding-right:18px}
+}
+@media(min-width:701px) and (max-width:900px){
+  .reader-layout{grid-template-columns:210px minmax(0,1fr);gap:14px}
+  .chapter-panel{padding:15px}
+  .chapter-reading{padding:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
