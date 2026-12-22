@@ -62,8 +62,8 @@ h1 .pen{position:absolute;left:5%;width:92%;bottom:-.22em;color:var(--rust)}
   grid-template-areas:"name art" "time art" "shore shore";align-items:center;text-align:center;
 }
 .drawing {
-  grid-area:art;background:url('dragons.webp') center / contain no-repeat;
-  mix-blend-mode:multiply;aspect-ratio:1.5;width:100%;align-self:center;transform:rotate(1deg);
+  grid-area:art;display:block;height:auto;
+  aspect-ratio:1.5;width:100%;align-self:center;transform:rotate(1deg);
 }
 .dedication{grid-area:name;align-self:end;padding-bottom:clamp(20px,3.8vh,38px)}
 .dedication h1,.intro h1{margin-inline:auto}
