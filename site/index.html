@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Mariah revision 6 -->
+<!-- Mariah revision 7 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -311,7 +311,10 @@
     <section id="letters" class="view collection" hidden>
       <div class="intro">
         <h1>Letters<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
-        <svg class="pen envelope" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
+        <button id="readWelcome" aria-haspopup="dialog" aria-controls="welcome">
+          <svg class="pen envelope" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
+          <span class="action">Read the opening note</span>
+        </button>
       </div>
       <div class="list" id="letterList"></div>
     </section>
@@ -353,6 +356,38 @@
       </nav>
     </article>
   </main>
+  <dialog id="welcome" aria-label="A note for Mariah" aria-describedby="welcomeText" autofocus>
+    <div class="noteSheet">
+      <svg class="wax" viewBox="0 0 112 110" aria-hidden="true">
+        <defs>
+          <radialGradient id="redWax" cx=".36" cy=".22" r=".8">
+            <stop stop-color="#c24b2a"/><stop offset=".78" stop-color="#922f1b"/><stop offset="1" stop-color="#702014"/>
+          </radialGradient>
+          <path id="waxEdge" d="M15 46Q8 38 17 31Q18 18 34 15Q40 6 54 10Q70 4 77 17Q91 16 93 31Q104 39 99 51Q107 67 94 73Q93 86 80 89Q71 101 60 96Q45 105 37 95Q23 95 22 83Q6 78 13 63Q5 54 15 46Z"/>
+          <path id="waxHeart" d="M55 75C48 66 26 52 35 41Q45 30 55 50C61 29 86 31 75 51Q71 58 55 75Z"/>
+        </defs>
+        <g filter="url(#pencil)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <use href="#waxEdge" y="3" fill="#601f14"/>
+          <use href="#waxEdge" fill="url(#redWax)" stroke="#792714" stroke-width="1.7"/>
+          <path d="M17 44Q11 38 19 32Q21 19 34 18M39 14Q44 11 53 13M60 12Q69 9 74 17M85 22L89 27M15 61Q10 56 15 51" stroke="#e98857" stroke-width="2.2"/>
+          <circle cx="55" cy="54" r="34" fill="#902b19" stroke="#621e11" stroke-width="3"/>
+          <path d="M21 61C13 13 80 3 89 47M28 71Q49 101 81 74" stroke="#d4623e" stroke-width="2.6"/>
+          <circle cx="55" cy="54" r="28.5" stroke="#641f12" stroke-width="1.4"/>
+          <use href="#waxHeart" stroke="#651f11" stroke-width="5"/>
+          <use href="#waxHeart" y="-1.5" stroke="#f3af74" stroke-width="3.1"/>
+          <path d="M52 74Q47 64 36 55M55 49Q62 32 72 37M58 68Q71 52 73 45" stroke="#ed9563"/>
+        </g>
+      </svg>
+      <p id="welcomeText"><span class="salutation">Hello my love,<svg class="pen" viewBox="0 0 365 39" aria-hidden="true"><use href="#swash"/></svg></span> I dont know where you are opening this from. Or if your even able to view it when I wanted you too. But im glad you finaly got to see it, and i hope you enjoy this gift, and il keep adding too it the more I write, and the more I make for you. <span class="closing">I love you so much baby.</span></p>
+      <button id="welcomeContinue" type="button">
+        <span>Open the notebook</span>
+        <svg class="pen" viewBox="0 0 68 30" aria-hidden="true">
+          <path d="M3 17Q30 11 62 14M45 4Q52 10 64 14Q54 18 46 26" stroke-width="2.6"/>
+          <path d="M8 18Q33 13 58 15M47 7L61 14 47 23" stroke-width="1.3"/>
+        </svg>
+      </button>
+    </div>
+  </dialog>
   <script type="application/json" id="writings">
 {
   "book": {

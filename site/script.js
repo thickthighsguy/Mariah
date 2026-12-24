@@ -1,4 +1,4 @@
-// Mariah revision 6
+// Mariah revision 7
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
@@ -190,6 +190,23 @@
     get('app').focus({preventScroll:true});
   }
 
+  const welcome = get('welcome');
+  const welcomeKey = 'mariah.welcome.v1';
+  function openWelcome() {
+    welcome.showModal();
+    welcome.scrollTop = 0;
+  }
+  get('readWelcome').addEventListener('click', () => {
+    get('welcomeContinue').querySelector('span').textContent = 'Back to letters';
+    openWelcome();
+  });
+  get('welcomeContinue').addEventListener('click', () => welcome.close());
+  // Remember only a dismissal, including Escape. An interrupted first visit can resume.
+  welcome.addEventListener('close', () => {
+    try { localStorage.setItem(welcomeKey, 'true'); }
+    catch { /* File viewers can disable storage. The note still closes normally. */ }
+  });
+
   const audio = get('music');
   const sound = get('sound');
   const nextTrack = get('nextTrack');
@@ -290,6 +307,7 @@
   populate();
   runClock();
   navigate();
+  if (!read(welcomeKey, false)) openWelcome();
   selectTrack(0);
   playMusic(false);
   window.addEventListener('hashchange', navigate);

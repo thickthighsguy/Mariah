@@ -1,4 +1,4 @@
-/* Mariah revision 6 */
+/* Mariah revision 7 */
 @font-face{font-family:Ink;src:url('ink-400.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Ink;src:url('ink-700.woff') format('woff');font-weight:700;font-display:swap}
 :root {
@@ -93,6 +93,58 @@ h1 .pen{position:absolute;left:5%;width:92%;bottom:-.22em;color:var(--rust)}
 #subtitle{font:italic clamp(1.1rem,1.6vw,1.4rem)/1.5 var(--print);max-width:19em;margin:1em auto}
 .action,.return{display:inline-block;position:relative;color:var(--rust);font-weight:700;font-size:1.75rem;padding:.23em 0}
 .envelope{width:min(90%,315px);margin:1.8em auto 0;transform:rotate(-9deg)}
+#readWelcome{display:block;width:100%}
+#readWelcome .action{font-size:clamp(1.3rem,2vw,1.8rem);transform:rotate(-2deg)}
+html:has(#welcome[open]){overflow:hidden}
+#welcome {
+  width:min(92vw,41rem);max-width:none;max-height:92vh;
+  max-height:calc(100dvh - 2.6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin:auto;padding:0;background:transparent;border:none;color:var(--ink);outline:none;
+  transform:rotate(-1deg);filter:drop-shadow(2px 5px 4px #230e0470) drop-shadow(3px 14px 20px #2a12064a);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7a482b88 transparent;
+}
+#welcome::backdrop{background:rgba(36,18,7,.64)}
+.noteSheet {
+  position:relative;isolation:isolate;background:#ffefca;
+  padding:clamp(1.8rem,6vw,3.5rem) clamp(1.5rem,6.5vw,4.1rem) clamp(1.35rem,4vw,2.5rem);
+  clip-path:polygon(1% 1%,8% .5%,9% .9%,26% .3%,29% 0,41% .6%,47% .4%,48% .8%,64% .1%,67% .5%,86% 0,91% .5%,98.6% .15%,99.6% 2%,99.2% 8%,100% 17%,99.3% 27%,99.8% 28%,99.5% 45%,100% 49%,99.4% 56%,99.9% 77%,99.4% 80%,99.8% 94%,99% 99%,95% 99.7%,90% 99.4%,87% 100%,71% 99.2%,58% 99.9%,52% 99.6%,48% 100%,36% 99.6%,34% 99.9%,19% 99.4%,14% 99.8%,7% 99.3%,1% 99.8%,.1% 97%,.6% 87%,0 81%,.7% 73%,.25% 70%,.5% 67%,.1% 51%,.8% 46%,.3% 38%,.6% 33%,0 23%,.8% 11%,.4% 7%);
+  box-shadow:inset 0 0 1.3rem #743e1870,inset 0 0 3rem #b666272c;
+}
+.noteSheet::before,.noteSheet::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.noteSheet::before{background:url('flax.webp') center/cover;opacity:.42}
+.noteSheet::after {
+  background:linear-gradient(178deg,transparent 45%,#8240110b 49.5%,#82401116 50%,#fff7d83d 50.3%,transparent 54%),
+    radial-gradient(ellipse at 48% 46%,#fff2d34d,transparent 60%,#843e1326);
+}
+.wax{position:absolute;right:6.4%;top:clamp(1.25rem,4.8vw,2.5rem);width:15%;transform:rotate(12deg);filter:drop-shadow(1px 3px 2px #54220e63)}
+#welcomeText{font:400 clamp(1.34rem,4.9vw,1.87rem)/1.25 var(--hand);overflow-wrap:anywhere;text-wrap:pretty}
+.salutation,.closing{display:block;font-weight:700;color:var(--rust)}
+.salutation{position:relative;width:max-content;max-width:79%;font-size:clamp(1.74rem,8.7vw,3.5rem);line-height:1.05;margin-bottom:.52em;transform:rotate(-2deg)}
+.salutation svg{position:absolute;bottom:-.26em;left:2%;width:87%}
+.closing{margin-top:.47em;font-size:1.12em;transform:rotate(-1deg)}
+#welcomeContinue{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:46px;margin:clamp(.8rem,3.2vh,1.8rem) auto 0;
+  color:var(--rust);font-size:clamp(1.4rem,4.7vw,1.85rem);font-weight:700}
+#welcomeContinue svg{width:1.85em;flex:none}
+#welcomeContinue:focus-visible{outline-color:transparent}
+#welcomeContinue:focus-visible span{position:relative}
+#welcomeContinue:focus-visible span::after{
+  content:"";position:absolute;inset:auto -2% -.08em;height:.16em;background:currentColor;
+  clip-path:polygon(0 80%,22% 27%,78% 0,100% 43%,62% 35%,29% 82%);
+}
+#welcomeContinue:hover,#welcomeContinue:active{color:var(--ink)}
+@media(max-width:520px){
+  #welcomeText{font-size:clamp(1.25rem,5.8vw,1.65rem)}
+  .salutation{margin-bottom:.68em}
+  .wax{width:17%}
+}
+@media(max-height:540px){
+  #welcome{transform:none}
+  .noteSheet{padding-block:1.5rem}
+  .wax{top:1rem;width:min(15%,4rem)}
+  #welcomeText{font-size:1.32rem}
+  .salutation{font-size:min(8vw,2.1rem)}
+  #welcomeContinue{margin-top:.5rem}
+}
 .list a,summary {display:flex;align-items:baseline;justify-content:space-between;position:relative;padding:1.1rem .15rem;gap:.7rem;font-size:clamp(1.75rem,2.85vw,2.8rem);font-weight:700}
 .list small,summary small{white-space:nowrap;color:var(--rust);font-weight:400;font-size:clamp(1.25rem,2vw,1.85rem)}
 summary{list-style:none}
