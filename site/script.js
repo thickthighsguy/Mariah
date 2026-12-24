@@ -1,8 +1,20 @@
-// Mariah revision 8
+// Mariah revision 9
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
   const {book, letters, openWhen = [], christmasLetter} = JSON.parse(get('writings').textContent);
+
+  // Earlier downloads update the body only and leave a blank tab icon in the head.
+  const blankIcon = document.head?.querySelector('link[rel="icon"][href="data:,"]');
+  if (blankIcon) {
+    const touchIcon = document.createElement('link');
+    touchIcon.rel = 'apple-touch-icon';
+    touchIcon.sizes = '180x180';
+    touchIcon.href = get('seal').src;
+    document.head.append(touchIcon);
+    blankIcon.type = 'image/png';
+    blankIcon.href = touchIcon.href;
+  }
 
   // The original loader injected bare CSS and body markup into a file: document.
   if (window.MARIAH_LESSONS) {

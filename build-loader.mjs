@@ -17,9 +17,18 @@ const paths = [
   ...Array.from(snapshot[1].matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi), m => m[1]),
   ...Array.from(snapshot[0].matchAll(/<(?:img|source|audio)\b[^>]*?\bsrc=["']([^"']+)["']/gi), m => m[1]),
 ];
+// Embed the actual links up front, so the icon works before the update check
+// and when the file is opened offline. Reuse the same bytes for the artwork.
+const icons = new Map();
+const iconLinks = snapshot[0].match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g)
+  .map(tag => tag.replace(/href="(icons\/[\w-]+\.png)"/, (_, path) => {
+    const uri = 'data:image/png;base64,' + readFileSync(new URL(path, site), 'base64');
+    icons.set(path, uri);
+    return `data-asset="${path}" href="${uri}"`;
+  })).join('\n');
 const files = {};
 for (const path of new Set(paths)) {
-  if (path.startsWith('#') || path.startsWith('data:')) continue;
+  if (icons.has(path) || path.startsWith('#') || path.startsWith('data:')) continue;
   const file = new URL(path, site);
   const type = mime[extname(file.pathname)];
   if (!type || !file.href.startsWith(new URL('../', site).href)) throw Error('Unsupported asset ' + path);
@@ -30,6 +39,10 @@ for (const path of new Set(paths)) {
 async function openGift(embedded, files, includedRevision) {
   const root = 'https://raw.githubusercontent.com/thickthighsguy/Mariah/main/site/';
   const filesByURL = new Map(Object.entries(files).map(([name, uri]) => [new URL(name, root).href, uri]));
+  for (const link of document.head.querySelectorAll('link[data-asset]')) {
+    filesByURL.set(new URL(link.dataset.asset, root).href, link.href);
+  }
+  document.getElementById('openingSeal').src = document.querySelector('link[rel="apple-touch-icon"]').href;
   const skin = document.querySelector('#skin');
   const font = Object.keys(files).find(name => /400.*\.woff/.test(name));
   const cloth = Object.keys(files).find(name => name.includes('flax'));
@@ -119,19 +132,18 @@ const loader = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ead0a2">
-<link rel="icon" href="data:,">
+${iconLinks}
 <title>For Mariah</title>
 <style id="skin">
 body { margin:0 }
 #opening { min-height:100vh; min-height:100dvh; display:grid; place-content:center; text-align:center;
   font:clamp(40px,10vw,70px)/1.1 Ink,"Segoe Print",cursive; color:#3b281d; background:#efd3a0 center/cover }
-#opening svg { width:.58em; margin:.18em auto }
+#openingSeal { width:1.15em; height:1.15em; margin:0 auto .25em; transform:rotate(-7deg); filter:drop-shadow(1px 3px 2px #54220e63) }
 #opening noscript { font:18px Georgia,serif; max-width:25ch; margin:1em auto }
 </style>
 </head>
 <body>
-<main id="opening" role="status">For Mariah
-<svg viewBox="0 0 50 44" aria-hidden="true"><path d="M26 40Q-6 15 7 8 Q15 3 23 17 C38 -9 55 9 26 40 M24 39 Q48 14 40 7" stroke="#9c3722" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<main id="opening" role="status"><img id="openingSeal" alt="">For Mariah
 <noscript>Open this file in a browser with JavaScript enabled.</noscript></main>
 <script>
 (${openGift})(${json(snapshot)},${json(files)},${revisions[0]});

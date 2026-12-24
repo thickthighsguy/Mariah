@@ -1,4 +1,4 @@
-/* Mariah revision 8 */
+/* Mariah revision 9 */
 @font-face{font-family:Ink;src:url('ink-400.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Ink;src:url('ink-700.woff') format('woff');font-weight:700;font-display:swap}
 :root {
@@ -40,7 +40,8 @@ header{padding:env(safe-area-inset-top) max(4vw,env(safe-area-inset-right)) 0 ma
   content:"";background:var(--hair);height:2px;position:absolute;bottom:0;left:0;width:100%;
   clip-path:polygon(0 48%,12% 4%,34% 22%,55% 6%,87% 34%,100% 3%,100% 61%,78% 85%,56% 70%,44% 100%,18% 71%,5% 92%);
 }
-.monogram{font-size:clamp(2rem,3vw,2.7rem);font-weight:700;transform:rotate(-6deg);width:max-content}
+.monogram{display:flex;align-items:center;font-size:clamp(2rem,3vw,2.7rem);font-weight:700;transform:rotate(-4deg);width:max-content}
+.monogram img{width:1em;height:1em;margin-right:.22em;filter:drop-shadow(0 2px 1px #5925064d)}
 .monogram span{color:var(--rust);margin:0 .09em;font-size:.75em}
 .bar nav{display:flex;justify-content:space-between;align-items:center;gap:clamp(1.5rem,3.6vw,4.5rem)}
 .bar nav a{position:relative;display:flex;min-height:46px;align-items:center;font-size:clamp(1.45rem,2vw,2rem);font-weight:700;white-space:nowrap}
@@ -60,7 +61,7 @@ header{padding:env(safe-area-inset-top) max(4vw,env(safe-area-inset-right)) 0 ma
 }
 #sound[aria-pressed="false"] .playing{display:none}
 #audioError{text-align:right;color:var(--rust);font-size:1.3rem}
-.view{width:min(91%,1340px);margin-inline:auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.view{width:min(91%,1340px);margin-inline:auto;padding-bottom:calc(28px + env(safe-area-inset-bottom));scroll-margin-top:100vh}
 h1{font-size:clamp(4rem,8.4vw,8.7rem);line-height:1;position:relative;width:max-content;max-width:100%;letter-spacing:-.028em;transform:rotate(-3deg);font-weight:700}
 h1 .pen{position:absolute;left:5%;width:92%;bottom:-.22em;color:var(--rust)}
 .home {
@@ -116,7 +117,7 @@ html:has(#welcome[open]){overflow:hidden}
   background:linear-gradient(178deg,transparent 45%,#8240110b 49.5%,#82401116 50%,#fff7d83d 50.3%,transparent 54%),
     radial-gradient(ellipse at 48% 46%,#fff2d34d,transparent 60%,#843e1326);
 }
-.wax{position:absolute;right:6.4%;top:clamp(1.25rem,4.8vw,2.5rem);width:15%;transform:rotate(12deg);filter:drop-shadow(1px 3px 2px #54220e63)}
+.wax{position:absolute;right:7%;top:clamp(1.4rem,5vw,2.8rem);width:13.5%;transform:rotate(12deg);filter:drop-shadow(1px 3px 2px #54220e63)}
 #welcomeText{font:400 clamp(1.34rem,4.9vw,1.87rem)/1.25 var(--hand);overflow-wrap:anywhere;text-wrap:pretty}
 .salutation,.closing{display:block;font-weight:700;color:var(--rust)}
 .salutation{position:relative;width:max-content;max-width:79%;font-size:clamp(1.74rem,8.7vw,3.5rem);line-height:1.05;margin-bottom:.52em;transform:rotate(-2deg)}
@@ -135,7 +136,7 @@ html:has(#welcome[open]){overflow:hidden}
 @media(max-width:520px){
   #welcomeText{font-size:clamp(1.25rem,5.8vw,1.65rem)}
   .salutation{margin-bottom:.68em}
-  .wax{width:17%}
+  .wax{width:15%}
 }
 @media(max-height:540px){
   #welcome{transform:none}
@@ -235,6 +236,8 @@ details[open] summary b::before{content:"−"}
   .byline{margin-top:.55rem}
 }
 @media(max-width:375px){
+  .monogram{margin-left:0;font-size:1.75rem}
+  #sound{font-size:1.12rem}
   .chapters{grid-template-columns:1fr}
   .list a,summary{font-size:1.43rem}
   .list small,summary small{font-size:1.13rem}
