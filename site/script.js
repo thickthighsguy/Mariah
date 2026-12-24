@@ -1,8 +1,8 @@
-// Mariah revision 5
+// Mariah revision 6
 (() => {
   'use strict';
   const get = id => document.getElementById(id);
-  const {book, letters, openWhen = []} = JSON.parse(get('writings').textContent);
+  const {book, letters, openWhen = [], christmasLetter} = JSON.parse(get('writings').textContent);
 
   // The original loader injected bare CSS and body markup into a file: document.
   if (window.MARIAH_LESSONS) {
@@ -41,7 +41,7 @@
   };
   const pad = value => String(value).padStart(2, '0');
 
-  function clock(id) {
+  function clock(id, round = Math.floor) {
     const slots = ['days', 'hours', 'minutes', 'seconds'].map(name => {
       const unit = element('div');
       unit.className = 'unit';
@@ -51,7 +51,7 @@
       return digit;
     });
     return ms => {
-      const time = Math.max(0, Math.floor(ms / 1000));
+      const time = Math.max(0, round(ms / 1000));
       const values = [Math.floor(time / 86400), Math.floor(time / 3600) % 24, Math.floor(time / 60) % 60, time % 60];
       slots.forEach((node, i) => {
         const value = i === 0 ? String(values[i]) : pad(values[i]);
@@ -60,17 +60,28 @@
     };
   }
   const together = clock('together');
-  const remaining = clock('remaining');
+  const remaining = clock('remaining', Math.ceil);
+  // Eastern time observes daylight saving in July and standard time in December.
   const start = Date.parse('2026-07-29T04:03:00-04:00');
-  const christmas = Date.parse('2026-12-25T00:00:00-06:00');
+  const christmas = Date.parse('2026-12-25T00:00:00-05:00');
+  let unlocked;
+  function runClock() {
+    // Align the next update with the wall clock even after a suspended tab resumes.
+    setTimeout(runClock, 1000 - Date.now() % 1000);
+    tick();
+  }
   function tick() {
     const now = Date.now();
     together(now - start);
-    if (now < christmas) remaining(christmas - now);
-    else {
-      get('remaining').hidden = true;
-      get('holiday').textContent = 'Merry Christmas, Mariah!';
-    }
+    const ready = now >= christmas;
+    if (!ready) remaining(christmas - now);
+    if (unlocked === ready) return;
+    unlocked = ready;
+    get('remaining').hidden = ready;
+    get('unlockTime').hidden = ready;
+    get('holiday').textContent = ready ? 'Merry Christmas, Mariah!' : 'Until Christmas';
+    get('christmasText').textContent = ready ? christmasLetter?.text ?? '' : '';
+    get('christmasLetter').hidden = !ready || !christmasLetter?.text;
   }
 
   function addEntry(parent, route, title, date) {
@@ -103,7 +114,12 @@
       get('parts').append(extraList);
     }
     letters.forEach((item, i) => addEntry(get('letterList'), 'letter/' + (i + 1), item.title, item.date));
-    openWhen.forEach((item, i) => addEntry(get('whenList'), 'when/' + (i + 1), item.title, item.teaser));
+    openWhen.forEach((item, i) => {
+      const link = get('whenEnvelope').content.firstElementChild.cloneNode(true);
+      link.href = '#when/' + (i + 1);
+      link.querySelector('b').textContent = item.title;
+      get('whenList').append(link);
+    });
     if (!openWhen.length) get('whenList').textContent = 'No letters yet.';
   }
 
@@ -151,6 +167,7 @@
   const tabs = [...document.querySelectorAll('.bar nav a')];
   function navigate() {
     const [page, argument] = location.hash.slice(1).split('/');
+    if (page === 'christmas') tick();
     const number = Number(argument);
     const collection = Object.hasOwn(collections, page) ? collections[page] : null;
     let current = tabs.some(a => a.hash === '#' + page) ? page : 'home';
@@ -271,11 +288,11 @@
   audio.addEventListener('play', musicState);
   audio.addEventListener('pause', musicState);
   populate();
-  tick();
+  runClock();
   navigate();
   selectTrack(0);
   playMusic(false);
-  setInterval(tick, 1000);
   window.addEventListener('hashchange', navigate);
+  window.addEventListener('pageshow', tick);
   document.addEventListener('visibilitychange', tick);
 })();

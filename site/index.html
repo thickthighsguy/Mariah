@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Mariah revision 5 -->
+<!-- Mariah revision 6 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -291,7 +291,7 @@
       </g></svg>
       <div class="dedication">
         <h1>For Mariah<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
-        <p class="date">July 29, 2026 <span>·</span> 4:03 AM</p>
+        <p class="date"><time datetime="2026-07-29T04:03:00-04:00">July 29, 2026 <span>·</span> 4:03 AM ET</time></p>
       </div>
       <div class="elapsed">
         <h2>Since you said it back</h2>
@@ -316,14 +316,28 @@
       <div class="list" id="letterList"></div>
     </section>
     <section id="open-when" class="view occasion" hidden>
-      <h1>Open when…</h1>
-      <svg class="pen envelope" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
-      <div class="list" id="whenList"></div>
+      <h1>Open when…<svg viewBox="0 0 365 39" class="pen" aria-hidden="true"><use href="#swash"/></svg></h1>
+      <template id="whenEnvelope">
+        <a>
+          <svg class="pen" aria-hidden="true" viewBox="0 0 400 295"><use href="#envelope"/></svg>
+          <b></b>
+        </a>
+      </template>
+      <nav id="whenList" aria-label="Open when letters"></nav>
     </section>
     <section id="christmas" class="view occasion" hidden>
-      <h1 id="holiday">Until Christmas</h1>
+      <h1 id="holiday" aria-live="polite">Until Christmas</h1>
       <div class="counter" id="remaining" role="timer" aria-label="Time until Christmas"></div>
-      <p class="date">December 25, 2026</p>
+      <p class="date"><time datetime="2026-12-25T00:00:00-05:00">December 25, 2026</time><span id="unlockTime"> · Midnight ET</span></p>
+      <article id="christmasLetter" aria-labelledby="holiday" hidden>
+        <svg class="pen" viewBox="0 0 320 46" aria-hidden="true" stroke-width="2.2">
+          <path d="M148 29 Q104 12 20 27 M143 27 Q107 22 63 22 M172 28 Q230 13 303 24 M196 23 Q247 18 285 26"/>
+          <path d="M143 28 C118 5 111 10 98 5 Q113 16 143 28 M126 24 Q109 37 86 35 Q102 26 126 24 M177 27 Q199 5 222 7 Q204 22 177 27 M194 23 Q214 38 234 36 Q220 25 194 23"/>
+          <path d="M160 39 C156 30 135 19 143 11 Q151 3 159 18 C165 0 181 5 178 16 Q175 24 160 39 M161 37 Q171 20 175 17" stroke-width="2.8"/>
+        </svg>
+        <div id="christmasText" class="prose"></div>
+        <div class="end" aria-hidden="true">♡</div>
+      </article>
       <div class="shore" aria-hidden="true"></div>
     </section>
     <article id="reading" class="view" hidden>
@@ -554,7 +568,24 @@
       "description": "Id like to tell you something, I dont know how to put it into words, so im going to do what I do best, and well write you something. Now I believe you probably think I sit here and think about every word i write, and that i go back, and change things to make them sound better. And well I dont, I think we both know that I dont like change, not in the slightest. And when I write, I keep the same mindset I do always, I just go for it. It works a good bit of the time, although just like in life I have a few chapters that havent turned out so well. And a few people ive hurt. Im not good with words, this especially is going to sound wierd when you read it, and I think thats okay, because I know you will still listen, and honestly thats what ive always wanted, and now that I have you, I dont let you listen, as much as you want too. Ive sent you my poems, but sadly as ive wrote before, with every word I write, is 100 you will not hear. I feel terrible about how I act around you sometimes. You try so hard to help me, and I just lock up, and thats not fair to you when I make you open up to me so often. Im your partner, and your my partner, and I should allow you to help me, the same way I help you. So let’s get started, last night you asked me to tell you one thing that kept going on my mind, and well its hard to talk about it, so ima just try to say it bluntly. I cant stop the feeling as though your going to give up on me, because of all the problems, and your going to leave me. And I cant get the words out of my head. “Can you just stop”, that was the response I got for every time I got insecure, every time I got scared, every time I got upset. I was told to just stop it. Then when I started dating Carla she promised me she wouldnt be like that, and then she would let it slip, either in arguments or just randomly, and it hurt so bad. Every time I hear just stop, I just lock down, and you havent caused that at all, but when im starting to exspress my feelings, or when I feel upset I just hear that echo all over again through my mind. Every time I start talking about my feelings im just sitting there waiting for those words to tell me to be silent again. And its so scary, because I trusted them with my feelings and when they got too deep they just gave up on me, told me I was too insecure, too needy, controlling, annoying. And to worried all the time, they kept saying I didnt trust them. And to be honest I didnt trust them, they gave me no reason to trust either of them. And my brain started setting up alot of walls, every time i opened up and was told im being too much, or every time what i said made things worse. I just have a hard time speaking anymore because I feel like im not supposed to, I trust you, and I love you. And I try to trust you with those parts of me and its just realy hard to say the words that I want too. And I feel like an asshole for it, and im sorry. You are an amazing girlfriend, we both have our issues, and atleast you talk about yours, I can barely get them out. But anyways im not looking for pitty or anything like that, I just wanted to apologize, and try to open up a little more too you, and i promise il try to open up more often hopefully in less long messages"
     }
   ],
-  "openWhen": []
+  "openWhen": [
+    {
+      "title": "Sad",
+      "text": "Hello my dear, I am sorry that you are sad. I am even more sorry if it is something I did or said. You are a beautiful and amazing girl, and i am so happy to be with you. I know life is getting much harder for you, and i wish I could be in person with you to tell you these words. But I need you to remember, even if you dont believe it, that you are strong, and you are loved, maybe not by everyone, but you are still loved. You are smart, and you are beutiful, and you should never compare yourself to anyone else, because a comparison is not fair to do when there is not a single other person in this world like you. Not anyone else has your smile, your eyes, or your laugh, and I love every part of you. Your my beutiful girl, always."
+    },
+    {
+      "title": "Alone",
+      "text": "Hello my love, and im sorry that you feel alone. Whether that be the fact we cannot speak, or simply that you dont feel like anyone understands. Know that at least one person in this world understands, and even if hes miles apart from you, he will always love you, and he misses your voice so much. I love you and will wait for you, even if I have to wait the whole year, you are mine, and I devote all of myself to be yours. You may be away from me, but you will never be alone. I love you, and am with you, always."
+    },
+    {
+      "title": "Afraid",
+      "text": "Hello my love, I know we both get scared, quite easily sometimes it seems. I would like to try to say this is something im good about handling, but im not. Im not good at fear, and infact in many cases the only thing I can do is choose to ignore it. But we both know how that ends up most times. But if your afraid my love, then my words of advice would be to find where the fear lives, weather I have caused it, or anything or anyone else. Find the source, and find comfort there. That could be talking to me, or simply sit and think about it for a moment, anything to calm down that beutiful head of yours. Just remember I am here for you, always, no matter the distance, even if im upset, or your upset, im here for you, always."
+    }
+  ],
+  "christmasLetter": {
+    "title": "Christmas",
+    "text": "Hello my dear, merry Christmas. I know we may not be able to talk, but i hope you know I love you so much.. and I hope you can have a good Christmas. I love you so much and miss you so badly. Alot of people believe that Christmas is about gifts, and it kind of is, but its more about the people that matter in your life. And you are the best gift I have ever gotten, and even tho I dont get you this Christmas, in one years time we will be sitting together, happily, and safe. I know you won’t have much time to talk for a while, and thats okay, and im kind of glad im giving you this, because you will be able to have me even if you cant talk to me.\n\nIl continue to update this app with new letters for you, so just remember to check it on your computer whenever you can my love. I may even leave some voice notes."
+  }
 }
   </script>
 </body>
